@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAI 311 — Sticky Notes المنهج كامل (Ch 1 → Ch 6)</title>
+<style>
+  :root {
+    --bg: #f4efe4;
+    --bg-dot: #d6cbb8;
+    --surface: #fffdf8;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d6d0c4;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --shadow: 0 4px 12px rgba(30, 41, 59, 0.09);
+    --shadow-hover: 0 12px 24px rgba(30, 41, 59, 0.16);
+    --card-fs: 14px;
+    /* Lecture pastel sticky note colors */
+    --c-Lec1: #fef3c7; --b-Lec1: #d97706;
+    --c-Lec2: #ffedd5; --b-Lec2: #ea580c;
+    --c-Lec3: #dcfce7; --b-Lec3: #16a34a;
+    --c-Lec4: #dbeafe; --b-Lec4: #2563eb;
+    --c-Lec5: #ede9fe; --b-Lec5: #7c3aed;
+    --c-Lec6: #ffe4e6; --b-Lec6: #e11d48;
+    --c-Lec7: #ccfbf1; --b-Lec7: #0d9488;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --bg-dot: #1e293b;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.65);
+    --c-Lec1: #3b3010; --b-Lec1: #fbbf24;
+    --c-Lec2: #3d2214; --b-Lec2: #fb923c;
+    --c-Lec3: #103320; --b-Lec3: #4ade80;
+    --c-Lec4: #17284a; --b-Lec4: #60a5fa;
+    --c-Lec5: #291b4a; --b-Lec5: #a78bfa;
+    --c-Lec6: #3d1522; --b-Lec6: #fb7185;
+    --c-Lec7: #103435; --b-Lec7: #2dd4bf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Geeza Pro", "Cairo", "Tajawal", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 60px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .header-top {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.4px;
+    direction: ltr;
+  }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .brand small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 360px;
+    min-width: 210px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: color-mix(in srgb, var(--border) 60%, transparent);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #16a34a, #0d9488);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn.warn { color: #b91c1c; }
+  body.dark .btn.warn { color: #fca5a5; }
+
+  /* Filter Toolbar */
+  .filters {
+    max-width: 1480px;
+    margin: 10px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.15); }
+
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .pill:hover { border-color: var(--text); }
+  .pill.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+  }
+  body.dark .pill.active {
+    background: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+  }
+  .pill-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .count-info {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-right: auto;
+  }
+
+  /* Grid of Sticky Notes */
+  main {
+    max-width: 1480px;
+    margin: 18px auto 0;
+    padding: 0 18px;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .note {
+    position: relative;
+    background: var(--c-Lec1);
+    border-top: 5px solid var(--b-Lec1);
+    border-radius: 3px 3px 12px 3px;
+    padding: 16px 15px 12px;
+    box-shadow: var(--shadow);
+    font-size: var(--card-fs);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* Cute top tape / pushpin */
+  .note::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 58px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    pointer-events: none;
+  }
+  body.dark .note::before {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .note:nth-child(5n+1) { transform: rotate(-0.6deg); }
+  .note:nth-child(5n+2) { transform: rotate(0.5deg); }
+  .note:nth-child(5n+3) { transform: rotate(-0.3deg); }
+  .note:nth-child(5n+4) { transform: rotate(0.7deg); }
+  .note:hover {
+    transform: translateY(-4px) rotate(0deg) scale(1.012);
+    box-shadow: var(--shadow-hover);
+    z-index: 10;
+  }
+
+  /* Lecture Colors */
+  .note[data-lec="Lec1"] { background: var(--c-Lec1); border-top-color: var(--b-Lec1); }
+  .note[data-lec="Lec2"] { background: var(--c-Lec2); border-top-color: var(--b-Lec2); }
+  .note[data-lec="Lec3"] { background: var(--c-Lec3); border-top-color: var(--b-Lec3); }
+  .note[data-lec="Lec4"] { background: var(--c-Lec4); border-top-color: var(--b-Lec4); }
+  .note[data-lec="Lec5"] { background: var(--c-Lec5); border-top-color: var(--b-Lec5); }
+  .note[data-lec="Lec6"] { background: var(--c-Lec6); border-top-color: var(--b-Lec6); }
+  .note[data-lec="Lec7"] { background: var(--c-Lec7); border-top-color: var(--b-Lec7); }
+
+  .note.done {
+    opacity: 0.56;
+    filter: saturate(0.65);
+  }
+  .note.done:hover { opacity: 0.96; filter: saturate(1); }
+  .note.trap-card {
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.22), inset 0 0 0 1.5px rgba(220, 38, 38, 0.45);
+  }
+
+  .note-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .meta-tags {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(15, 23, 42, 0.09);
+    color: var(--text);
+  }
+  body.dark .tag { background: rgba(255, 255, 255, 0.14); }
+  .tag-trap {
+    background: #dc2626 !important;
+    color: #fff !important;
+  }
+  .note-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    direction: ltr;
+  }
+
+  .note-title {
+    font-size: calc(var(--card-fs) + 1.5px);
+    font-weight: 800;
+    margin-bottom: 8px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .note-en {
+    direction: ltr;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.62);
+    border-left: 3px solid rgba(15, 23, 42, 0.28);
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: calc(var(--card-fs) - 1px);
+    line-height: 1.48;
+    margin-bottom: 8px;
+    color: #0f172a;
+    overflow-x: auto;
+  }
+  body.dark .note-en {
+    background: rgba(0, 0, 0, 0.26);
+    border-left-color: rgba(255, 255, 255, 0.35);
+    color: #f8fafc;
+  }
+  .note-en code {
+    background: rgba(15, 23, 42, 0.1);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+  }
+  body.dark .note-en code { background: rgba(255,255,255,0.16); }
+
+  .note-ar {
+    font-size: calc(var(--card-fs) - 0.5px);
+    line-height: 1.58;
+    color: var(--text);
+    padding: 3px 2px;
+    transition: filter 0.2s;
+  }
+  .note.blur-ar .note-ar {
+    filter: blur(6px);
+    cursor: pointer;
+    user-select: none;
+  }
+  .note.blur-ar .note-ar:hover { filter: blur(4px); }
+  .note.blur-ar.revealed .note-ar { filter: none; }
+
+  .note-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 7px 0;
+    background: rgba(255,255,255,0.82);
+    border-radius: 6px;
+    padding: 4px;
+    border: 1px solid rgba(15,23,42,0.08);
+  }
+  body.dark .note-svg {
+    background: #f8fafc;
+  }
+
+  .mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    direction: ltr;
+    text-align: center;
+  }
+  .mini-tbl th, .mini-tbl td {
+    border: 1px solid rgba(15,23,42,0.2);
+    padding: 3px 4px;
+  }
+  .mini-tbl th {
+    background: rgba(15,23,42,0.12);
+    font-weight: 800;
+  }
+
+  .note-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(15, 23, 42, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  body.dark .note-footer { border-top-color: rgba(255,255,255,0.18); }
+  .nbtn {
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    background: rgba(255, 255, 255, 0.65);
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  body.dark .nbtn {
+    background: rgba(255,255,255,0.12);
+    color: #f8fafc;
+    border-color: rgba(255,255,255,0.22);
+  }
+  .nbtn:hover { background: rgba(255,255,255,0.95); }
+  body.dark .nbtn:hover { background: rgba(255,255,255,0.25); }
+  .nbtn.checked {
+    background: #16a34a !important;
+    color: #fff !important;
+    border-color: #16a34a !important;
+  }
+  .nbtn.starred {
+    background: #f59e0b !important;
+    color: #fff !important;
+    border-color: #f59e0b !important;
+  }
+  .slide-ref {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    direction: ltr;
+  }
+
+  mark {
+    background: #fde047;
+    color: #0f172a;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Focus Flashcard Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-card .note {
+    transform: none !important;
+    font-size: 16.5px;
+    padding: 24px 22px 18px;
+  }
+  .modal-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .modal-hint {
+    font-size: 11.5px;
+    color: #e2e8f0;
+    text-align: center;
+    margin-top: 8px;
+    direction: rtl;
+  }
+
+  /* Legend Strip */
+  .legend {
+    max-width: 1480px;
+    margin: 12px auto 0;
+    padding: 0 18px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Print styles */
+  @media print {
+    header, .legend, .note-footer, .modal-backdrop { display: none !important; }
+    body { background: #fff !important; color: #000 !important; padding: 0; }
+    .board { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .note { transform: none !important; box-shadow: none !important; border: 1px solid #999; page-break-inside: avoid; opacity: 1 !important; filter: none !important; }
+    .note::before { display: none; }
+    .note.blur-ar .note-ar { filter: none !important; }
+  }
+  @media (max-width: 600px) {
+    .board { grid-template-columns: 1fr; gap: 16px; }
+    header { padding: 10px 12px; }
+    main { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-badge">DAI 311</div>
+      <div>
+        <h1>لوحة الستيكي نوتس — منهج تحليل وتصميم النظم كامل</h1>
+        <small>Dr. Belal A. Hamed • Ch 1 → Ch 6 • كل معلومة حفظ في نوت مستقلة • يعمل Offline بالكامل</small>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 0</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="quizBtn" title="إخفاء الشرح العربي لاختبار نفسك">🙈 اختبر نفسك</button>
+      <button class="btn" id="focusBtn" title="مراجعة نوت واحدة في الشاشة">🎯 وضع المراجعة</button>
+      <button class="btn" id="shuffleBtn" title="ترتيب عشوائي">🔀 لخبط</button>
+      <button class="btn" id="fontBtn" title="تكبير/تصغير الخط">أ/A الخط</button>
+      <button class="btn" id="darkBtn" title="الوضع الليلي للمذاكرة بالليل">🌙 ليلي</button>
+      <button class="btn" onclick="window.print()" title="طباعة أو حفظ PDF">🖨 طباعة</button>
+      <button class="btn warn" id="resetBtn" title="تصفير التقدم">↺ تصفير</button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="filter-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="ابحث في المنهج كله (عربي أو إنجليزي): مثلاً 2NF, Black Hole, Scope Creep, BPA, Feasibility...">
+      <span class="count-info" id="countInfo"></span>
+    </div>
+    <div class="filter-row" id="lecFilters"></div>
+    <div class="filter-row" id="catFilters"></div>
+  </div>
+</header>
+
+<div class="legend">
+  <span>💡 <strong>ترتيب الملفات:</strong> Lec1 = Ch1(1) • Lec2 = Ch1(2) • Lec3 = Ch2 • Lec4 = Ch3 • Lec5 = Ch4 • Lec6 = Ch5 • Lec7 = Ch6</span>
+  <span>•</span>
+  <span>⚠️ الكروت بإطار أحمر = <strong>فخ امتحان متوقع / فرق مهم</strong></span>
+  <span>•</span>
+  <span>تقدمك بيتحفظ تلقائياً في المتصفح (حتى لو قفلت الصفحة)</span>
+</div>
+
+<main>
+  <div class="board" id="board"></div>
+</main>
+
+<!-- Focus Flashcard Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card">
+    <div id="modalNoteContainer"></div>
+    <div class="modal-nav">
+      <button class="btn" id="prevNoteBtn">→ السابق</button>
+      <span id="modalCounter" style="color:#fff;font-weight:800;font-size:13px;"></span>
+      <button class="btn" id="nextNoteBtn">التالي ←</button>
+      <button class="btn warn" id="closeModalBtn">✕ إغلاق</button>
+    </div>
+    <div class="modal-hint">اختصارات الكيبورد: الأسهم (← →) للتنقل • <strong>Space</strong> لإظهار/إخفاء العربي • <strong>D</strong> تم الحفظ • <strong>S</strong> تمييز ⭐ • <strong>Esc</strong> إغلاق</div>
+  </div>
+</div>
+
+<script>
+const NOTES = [{"id": 1, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "أرقام", "title": "توزيع درجات المادة (Assessment Breakdown)", "en": "Total: 100 | Final Exam: 60 | Year Work: 40 (Mid-Term: 10, Practical: 10, Year work: 10, Oral: 10).", "ar": "الفاينال عليه <strong>60 درجة</strong> من 100، وأعمال السنة 40 متوزعة 10×4.", "slide": "Lec1", "svg": "", "trap": false, "extra": ""}, {"id": 2, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعريف", "title": "SDLC — دورة حياة تطوير النظم", "en": "The process of determining how an information system (IS) can support business needs, designing the system, building it, and delivering it to users.", "ar": "المنهجية التقليدية المنظمة لتطوير وصيانة واستبدال نظم المعلومات. كل مرحلة لها مخرجات (<strong>deliverables</strong>) بتغذي المرحلة اللي بعدها.", "slide": "Lec1 p.10,23", "svg": "", "trap": false, "extra": ""}, {"id": 3, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعريف", "title": "Systems Analyst & Change Agent", "en": "Key person in the SDLC: analyzes business situation, identifies opportunities for improvements, designs IS to implement them. Serves as a <strong>Change Agent</strong>: identifies improvement, designs systems, trains & motivates users.", "ar": "محلل النظم هو الشخص المحوري في الـ SDLC. ويعتبر <strong>وكيل تغيير (Change Agent)</strong> لأنه بيقود التغيير ويدرب الناس ويحفزهم يستخدموا النظام الجديد.", "slide": "Lec1 p.10,12", "svg": "", "trap": false, "extra": ""}, {"id": 4, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "6 مهارات لمحلل النظم (Systems Analyst Skills)", "en": "1. Technical (environment, foundation, solution)<br>2. Business (apply IT to business)<br>3. Analytical (problem solvers)<br>4. Interpersonal (communicate effectively)<br>5. Management (people, pressure, risks)<br>6. Ethical (fair, honest, ethical)", "ar": "الـ 6 مهارات بالحفظ: <strong>تقنية، بيزنس، تحليلية (حل مشاكل)، تواصل، إدارة (أشخاص/ضغط/مخاطر)، أخلاقية</strong>.", "slide": "Lec1 p.14-15", "svg": "", "trap": false, "extra": ""}, {"id": 5, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "الدور 1: Business Analyst", "en": "Focuses on <strong>business issues</strong> surrounding the system, identifies <strong>business value</strong>, develops ideas to improve business processes, designs new business processes and policies.", "ar": "تركيزه على <strong>البيزنس</strong> والقيمة الاقتصادية وتحسين إجراءات وسياسات العمل (مش الكود والـ IT).", "slide": "Lec1 p.17", "svg": "", "trap": false, "extra": ""}, {"id": 6, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "الدور 2: Systems Analyst", "en": "Focuses on <strong>IS issues</strong>, suggests ways IT supports/improves business processes, designs new IS supported by IT, ensures all <strong>IS standards</strong> are maintained.", "ar": "تركيزه على <strong>نظم المعلومات (IS)</strong> وإزاي الـ IT يدعم البيزنس ويصمم النظام ويحافظ على معاييره.", "slide": "Lec1 p.17", "svg": "", "trap": false, "extra": ""}, {"id": 7, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "فخ", "title": "الدور 3: Infrastructure Analyst (+ سؤال الدكتور)", "en": "Focuses on technical issues: how the system interacts with technical infrastructure (<strong>hardware, software, networks, databases</strong>).<br><em>Slide Note: Q: in which phase??</em>", "ar": "مسؤول عن البنية التحتية (هاردوير/سوفتوير/شبكات/داتابيز). <strong>سؤال الدكتور في السلايد:</strong> في أي مرحلة بيظهر؟ أساساً في <strong>Design</strong> (Architecture Design) و<strong>Implementation</strong>.", "slide": "Lec1 p.18", "svg": "", "trap": true, "extra": ""}, {"id": 8, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "الدور 4: Change Management Analyst", "en": "Focuses on <strong>people & management issues</strong> around installation: adequate documentation & support, user training, strategies to <strong>overcome resistance to change</strong> (persuasion methods).", "ar": "مسؤول عن <strong>الناس والتغيير</strong> وقت التثبيت: التوثيق والدعم والتدريب وتقليل مقاومة التغيير بطرق الإقناع (<strong>persuasion methods</strong>).", "slide": "Lec1 p.18", "svg": "", "trap": false, "extra": ""}, {"id": 9, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "الدور 5: Project Manager", "en": "Ensures the project is completed <strong>on time</strong> and <strong>within budget</strong>, and delivers the <strong>expected value</strong> to the organization.", "ar": "مدير المشروع: عينه على <strong>الوقت والميزانية والقيمة المتوقعة</strong>.", "slide": "Lec1 p.19", "svg": "", "trap": false, "extra": ""}, {"id": 10, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "مقارنة", "title": "المسارات المهنية (Career Paths for Analysts)", "en": "<strong>Start:</strong> Entry-level business function specialist | Entry-level programmer/analyst<br><strong>Mid:</strong> Requirements analyst, Business analyst, Systems analyst, Infrastructure analyst<br><strong>Senior:</strong> Change management analyst, Project manager, Software architect", "ar": "كل خط متصل (Solid) = مسار <strong>شائع</strong>، ومتقطع (Dashed) = مسار <strong>أقل شيوعاً</strong>. مثال: من programmer/analyst لـ Systems/Infrastructure شائع، ومنه لـ Software Architect عبر Infrastructure شائع بينما من Systems لـ Architect أقل شيوعاً.", "slide": "Lec1 p.20", "svg": "", "trap": false, "extra": ""}, {"id": 11, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "رسمة", "title": "مراحل الـ SDLC الـ 4 + الصيانة", "en": "4 Fundamental Phases: <strong>Planning → Analysis → Design → Implementation</strong> (+ Maintenance in the cycle diagram).", "ar": "الأربع مراحل الأساسية بالترتيب، والـ <strong>Deliverables</strong> هي المستندات اللي بتطلع من كل مرحلة.", "slide": "Lec1 p.24,28", "svg": "<svg viewBox=\"0 0 320 90\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <defs><marker id=\"arr1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#334155\"/></marker></defs>\n  <rect x=\"6\" y=\"18\" width=\"62\" height=\"32\" rx=\"6\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/>\n  <text x=\"37\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">Planning</text>\n  <line x1=\"68\" y1=\"34\" x2=\"82\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arr1)\"/>\n  <rect x=\"84\" y=\"18\" width=\"62\" height=\"32\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"1.5\"/>\n  <text x=\"115\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">Analysis</text>\n  <line x1=\"146\" y1=\"34\" x2=\"160\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arr1)\"/>\n  <rect x=\"162\" y=\"18\" width=\"58\" height=\"32\" rx=\"6\" fill=\"#ddd6fe\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text x=\"191\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">Design</text>\n  <line x1=\"220\" y1=\"34\" x2=\"234\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#arr1)\"/>\n  <rect x=\"236\" y=\"18\" width=\"78\" height=\"32\" rx=\"6\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"275\" y=\"38\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#1e293b\">Implementation</text>\n  <path d=\"M 275 50 L 275 74 L 195 74\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\" marker-end=\"url(#arr1)\"/>\n  <rect x=\"118\" y=\"62\" width=\"75\" height=\"22\" rx=\"5\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.2\"/>\n  <text x=\"155\" y=\"76\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">Maintenance</text>\n  <path d=\"M 118 73 L 37 73 L 37 52\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\" marker-end=\"url(#arr1)\"/>\n</svg>", "trap": false, "extra": ""}, {"id": 12, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "المخرجات النهائية للـ SDLC (Outputs)", "en": "1. Software<br>2. Documentation (about the system & how it was developed)<br>3. Training for users", "ar": "النظام مش برنامج بس! بيطلع 3 حاجات: <strong>البرنامج نفسه + التوثيق + تدريب المستخدمين</strong>.", "slide": "Lec1 p.25", "svg": "", "trap": false, "extra": ""}, {"id": 13, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعريف", "title": "المرحلة 1: Planning Phase (خطوتان)", "en": "Answers: <strong>WHY</strong> build the IS (need) & <strong>HOW</strong> team will build it (plan).<br>Steps:<br>1. <strong>Project Initiation</strong>: identify business value (lower costs / increase revenues).<br>2. <strong>Project Management</strong>: work plan, staffing, control techniques.", "ar": "التخطيط بيجاوب <strong>ليه وإزاي</strong> هنبني النظام. فيه خطوتين: بداية المشروع (القيمة للبيزنس) وإدارة المشروع (خطة العمل والفريق).", "slide": "Lec1 p.27-29", "svg": "", "trap": false, "extra": ""}, {"id": 14, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "المرحلة 2: Analysis Phase (3 خطوات)", "en": "Answers: <strong>WHO</strong> will use it, <strong>WHAT</strong> it will do, <strong>WHERE & WHEN</strong> used.<br>Steps:<br>1. <strong>Analysis Strategy</strong> (study current system & problems)<br>2. <strong>Requirements Gathering</strong> (develop concept & analysis models)<br>3. <strong>System Proposal</strong> (decide whether to move forward)", "ar": "التحليل بيجاوب: <strong>مين وإيه وفين وإمتى</strong>. مخرجه النهائي هو <strong>System Proposal</strong> عشان اللجنة تقرر نكمل ولا لأ.", "slide": "Lec1 p.32-33", "svg": "", "trap": false, "extra": ""}, {"id": 15, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعداد", "title": "المرحلة 3: Design Phase (4 خطوات)", "en": "Decides <strong>HOW</strong> the system will operate (HW, SW, network, UI, forms, reports, DB, files).<br>Steps:<br>1. <strong>Design Strategy</strong> (in-house vs outside)<br>2. <strong>Architecture Design</strong> (HW, SW, network)<br>3. <strong>Database & File Specifications</strong> (what & where stored)<br>4. <strong>Program Design</strong> (what programs to write)", "ar": "التصميم بيجاوب: <strong>إزاي</strong> النظام هيشتغل تقنياً. 4 خطوات: استراتيجية التصميم → المعمارية → الداتابيز والملفات → تصميم البرامج.", "slide": "Lec1 p.36-37", "svg": "", "trap": false, "extra": ""}, {"id": 16, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "فخ", "title": "المرحلة 4: Implementation Phase (الأطول والأغلى!)", "en": "Code, validate, install, support (developed or purchased packaged SW).<br><strong>Usually the LONGEST and MOST EXPENSIVE part!</strong><br>Steps:<br>1. <strong>System Construction</strong> (build & test)<br>2. <strong>Installation</strong> (old off, new on)<br>3. <strong>Support Plan</strong> (post-implementation review + systematic change process)", "ar": "<strong>فخ امتحان مشهور:</strong> التنفيذ (Implementation) هو <strong>أطول وأغلى مرحلة</strong> في الـ SDLC!", "slide": "Lec1 p.39-41", "svg": "", "trap": true, "extra": ""}, {"id": 17, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "تعريف", "title": "Project Identification and Initiation", "en": "Project is identified when someone finds a <strong>business need</strong> to build a system — e.g., competitive IT use or leveraging emerging technologies (<strong>cloud computing, Web 2.0, AJAX</strong>).", "ar": "بداية أي مشروع بتيجي من وجود <strong>حاجة للبيزنس</strong> أو استغلال تقنية جديدة لميزة تنافسية.", "slide": "Lec1 p.42", "svg": "", "trap": false, "extra": ""}, {"id": 18, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعريف", "title": "BPM — إدارة عمليات البيزنس", "en": "<strong>Business Process Management (BPM)</strong>: Methodology used by organizations to <strong>continuously improve end-to-end business processes</strong>. Many new IS projects grow out of BPM.", "ar": "منهجية عشان المؤسسة <strong>تحسن عملياتها باستمرار من البداية للنهاية</strong>، وكثير من مشاريع الـ IS بتطلع منها.", "slide": "Lec2 p.4", "svg": "", "trap": false, "extra": ""}, {"id": 19, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعداد", "title": "خطوات عملية الـ BPM الـ 4", "en": "1. Defining & mapping steps in a business process<br>2. Creating ways to improve steps that <strong>add value</strong><br>3. Eliminating or consolidating steps that <strong>do NOT add value</strong><br>4. Creating/adjusting <strong>electronic workflows</strong> to match improved maps", "ar": "ترسم الخطوات → تحسّن اللي بتضيف قيمة → تحذف/تدمج اللي ملهاش قيمة → تعدل الـ workflows الإلكترونية.", "slide": "Lec2 p.5", "svg": "", "trap": false, "extra": ""}, {"id": 20, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "مقارنة", "title": "الفرق بين BPA و BPI و BPR", "en": "• <strong>BPA (Automation):</strong> Tech complements or substitutes <em>manual</em> process.<br>• <strong>BPI (Improvement):</strong> Creates new, redesigned processes to improve workflows / uses new tech.<br>• <strong>BPR (Reengineering):</strong> <strong>Radically</strong> redesigns business processes to improve them <strong>dramatically</strong>.", "ar": "<strong>مضمونة في الـ MCQ:</strong> الأتمتة (<strong>BPA</strong>) = استبدال يدوي بتقنية. التحسين (<strong>BPI</strong>) = إعادة تصميم وتحسين. إعادة الهندسة (<strong>BPR</strong>) = تغيير <strong>جذري ودراماتيكي (Radically / Dramatically)</strong>!", "slide": "Lec2 p.6", "svg": "", "trap": true, "extra": ""}, {"id": 21, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعريف", "title": "System Request — طلب النظام", "en": "Document describing <strong>business reasons</strong> for building a system and the <strong>value</strong> expected. Usually completed by the <strong>Project Sponsor</strong> and submitted to the <strong>Approval Committee</strong>.", "ar": "المستند اللي بيوضح <strong>ليه هنبني النظام وإيه القيمة المتوقعة</strong>. اللي بيملاه هو راعي المشروع (<strong>Project Sponsor</strong>) وبيتبعت للجنة الموافقة (<strong>Approval Committee</strong>).", "slide": "Lec2 p.12,21", "svg": "", "trap": false, "extra": ""}, {"id": 22, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعداد", "title": "مكونات الـ System Request الـ 5", "en": "1. <strong>Project Sponsor</strong> (has interest in success; works across SDLC)<br>2. <strong>Business Need</strong> (reason, e.g. increase sales)<br>3. <strong>Business Requirements</strong> (capabilities/goals/outcomes)<br>4. <strong>Business Value</strong> (expected benefits &amp; <em>how much?</em>)<br>5. <strong>Special Issues or Constraints</strong> (<em>catchall category</em>)", "ar": "احفظ الـ 5 بالترتيب: <strong>الراعي، الحاجة، المتطلبات، القيمة (بكام؟)، والقيود/القضايا الخاصة (تصنيف جامع Catchall)</strong>.", "slide": "Lec2 p.13-19", "svg": "", "trap": false, "extra": ""}, {"id": 23, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "مقارنة", "title": "Tangible vs Intangible Value", "en": "• <strong>Tangible Value:</strong> can be <strong>quantified and measured easily</strong> (e.g., reduction in operating costs, sales $).<br>• <strong>Intangible Value:</strong> cannot be easily measured (e.g., increased flexibility).", "ar": "<strong>الملموسة (Tangible)</strong> بتتقاس بالأرقام بسهولة. <strong>غير الملموسة (Intangible)</strong> صعب قياسها بالأرقام. *(ملاحظة: السلايد فيها خطأ مطبعي كاتبة Angible)*.", "slide": "Lec2 p.16", "svg": "", "trap": false, "extra": ""}, {"id": 24, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعريف", "title": "Feasibility Analysis — دراسة الجدوى", "en": "Guides organization whether to proceed & identifies important risks. Assesses 3 areas: <strong>Technical, Economic, Organizational</strong> (also called <em>Operational</em> in diagram). Deliverable: <strong>Feasibility Study</strong> submitted to Approval Committee.", "ar": "تحدد نمشي في المشروع ولا لأ وإيه المخاطر. بتتجمع كلها في مستند <strong>Feasibility Study</strong> في نهاية الـ Project Initiation.", "slide": "Lec2 p.23-25", "svg": "", "trap": false, "extra": ""}, {"id": 25, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعريف", "title": "1. Technical Feasibility (+ 4 مخاطر)", "en": "Question: <strong>\"Can we build it?\"</strong> (technical risk analysis by IT group).<br>4 Risk Aspects:<br>1. Familiarity with <strong>application</strong> (users & analysts)<br>2. Familiarity with <strong>technology</strong><br>3. <strong>Project size</strong><br>4. <strong>Compatibility</strong> with existing technology", "ar": "الجدوى التقنية: <strong>هل نقدر نبنيه؟</strong> افتكر الـ 4 مخاطر: خبرة بالتطبيق، خبرة بالتقنية، حجم المشروع، التوافق مع القديم.", "slide": "Lec2 p.27-28", "svg": "", "trap": false, "extra": ""}, {"id": 26, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعريف", "title": "2. Economic Feasibility (4 خطوات)", "en": "Also called <strong>Cost-Benefit Analysis</strong>. Question: <strong>\"Should we build the system?\"</strong> / \"Will it provide business value?\"<br>4 Steps:<br>1. Identify Costs & Benefits<br>2. Assign Values<br>3. Determine Cash Flow<br>4. Assess Economic Value (<strong>ROI, BEP, NPV</strong>)", "ar": "الجدوى الاقتصادية = تحليل التكلفة والعائد: <strong>هل يستاهل نبنيه؟</strong>.", "slide": "Lec2 p.9,31,37", "svg": "", "trap": false, "extra": ""}, {"id": 27, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعداد", "title": "تصنيفات التكاليف الـ 2 (Development vs Operational)", "en": "<strong>Development Costs (one-time):</strong> Team salaries, Consultant fees, Dev training, HW & SW, Vendor installation, Office space & equipment, Data conversion.<br><strong>Operational Costs (ongoing):</strong> SW upgrades, SW licensing fees, HW repairs, HW upgrades, Operational team salaries, Communications charges, User training.", "ar": "فرق مهم للامتحان: <strong>تطوير (Development)</strong> = بتتدفع مرة واحدة أثناء البناء (تحويل بيانات، تركيب، أثاث). <strong>تشغيل (Operational)</strong> = مستمرة بعد التسليم (ترقيات، تراخيص، صيانة، اتصالات، تدريب مستخدمين).", "slide": "Lec2 p.38-39", "svg": "", "trap": false, "extra": ""}, {"id": 28, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعداد", "title": "تصنيفات الفوائد الـ 2 (Tangible vs Intangible Benefits)", "en": "<strong>Tangible Benefits:</strong> Increased sales, Reductions in staff, Reductions in inventory, Reductions in IT costs, Better supplier prices.<br><strong>Intangible Benefits:</strong> Increased market share, Increased brand recognition, Higher quality products, Improved customer service, Better supplier relations.", "ar": "ركز إن <strong>Better supplier prices</strong> = Tangible (فلوس مباشرة)، لكن <strong>Better supplier relations</strong> = Intangible (علاقة مش رقم)!", "slide": "Lec2 p.39", "svg": "", "trap": true, "extra": ""}, {"id": 29, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "قانون", "title": "قوانين التدفق النقدي و ROI و Net Benefit", "en": "• <strong>Net Benefit</strong> = Total Benefits − Total Costs<br>• <strong>ROI</strong> = (Total Benefits − Total Costs) ÷ Total Costs<br><em>Slide 33 Example:</em> Benefits = 152,000 | Costs = 138,000 → Net = 14,000 | ROI = 14,000 ÷ 138,000 ≈ <strong>10.14%</strong>.", "ar": "الـ <strong>ROI</strong> هو العائد على الاستثمار: (إجمالي الفوائد − إجمالي التكاليف) ÷ <strong>إجمالي التكاليف</strong>. متنساش تقسم على التكاليف!", "slide": "Lec2 p.33-34", "svg": "", "trap": false, "extra": ""}, {"id": 30, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "رسمة", "title": "Break-Even Point (BEP) — نقطة التعادل", "en": "The point in time when <strong>Cumulative Net Cash Flow = 0</strong> (initial investment is recovered).<br><em>Slide 33 Cumulative:</em> Y0: (100k) → Y1: (65k) → Y2: (27k) → Y3: <strong>+14k</strong> (BEP happens during Year 3!).", "ar": "النقطة اللي عندها بتسترد كل اللي دفعته والـ Cumulative يقطع محور الـ <strong>صفر</strong>.", "slide": "Lec2 p.33-34", "svg": "<svg viewBox=\"0 0 280 120\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <defs><marker id=\"arrb\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1e293b\"/></marker></defs>\n  <line x1=\"35\" y1=\"108\" x2=\"35\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#arrb)\"/>\n  <line x1=\"35\" y1=\"68\" x2=\"262\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#arrb)\"/>\n  <text x=\"20\" y=\"71\" font-size=\"10\" font-weight=\"700\" fill=\"#1e293b\">0</text>\n  <text x=\"42\" y=\"16\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e293b\">Cumulative Net Cash Flow</text>\n  <text x=\"242\" y=\"81\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e293b\">Time</text>\n  <line x1=\"35\" y1=\"100\" x2=\"225\" y2=\"26\" stroke=\"#c2410c\" stroke-width=\"2.2\"/>\n  <circle cx=\"117\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.5\"/>\n  <line x1=\"117\" y1=\"42\" x2=\"117\" y2=\"61\" stroke=\"#dc2626\" stroke-width=\"1.4\" marker-end=\"url(#arrb)\"/>\n  <text x=\"117\" y=\"36\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\" fill=\"#dc2626\">Break-Even Point</text>\n  <text x=\"195\" y=\"54\" font-size=\"8\" fill=\"#15803d\" font-weight=\"700\">+ Profit</text>\n  <text x=\"64\" y=\"96\" font-size=\"8\" fill=\"#b91c1c\" font-weight=\"700\">- Cost</text>\n</svg>", "trap": false, "extra": ""}, {"id": 31, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "قانون", "title": "Discounted Cash Flow: PV & NPV", "en": "Compares cash inflows/outflows in <strong>today's dollar terms</strong>:<br>• <strong>PV</strong> = Cash Flow ÷ (1 + r)<sup>n</sup><br>• <strong>NPV</strong> = Total PV of Benefits − Total PV of Costs<br><em>Slide 36 (@10%):</em> PV Benefits = 125,056 | PV Costs = 131,029 → NPV = <strong>−5,973</strong>.", "ar": "<strong>PV</strong> = القيمة الحالية (r = معدل العائد المطلوب، n = رقم السنة). <strong>NPV</strong> = مجموع PV الفوائد − مجموع PV التكاليف. لو سالب زي مثال السلايد (−5,973) يبقى المشروع <strong>مش مجدي مالياً</strong> عند 10%! *(تنبيه: في السلايد Y3 Benefits مكتوبة 55,000 لكن 42,825 هي ناتج 57,000 ÷ 1.1³)*.", "slide": "Lec2 p.35-36", "svg": "", "trap": true, "extra": ""}, {"id": 32, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "فخ", "title": "3. Organizational Feasibility (الأصعب!)", "en": "Question: <strong>\"If we build it, will they come?\"</strong> / \"Will it be used?\"<br><strong>Can be the MOST DIFFICULT feasibility dimension to assess!</strong><br>2 Ways to assess: 1) Strategic alignment with business objectives, 2) <strong>Stakeholder Analysis</strong>.", "ar": "الجدوى التنظيمية: <strong>لو بنيناه هل الناس هتستخدمه؟</strong> و<strong>فخ امتحان:</strong> هي <strong>أصعب بُعد جدوى</strong> في التقييم!", "slide": "Lec2 p.9,44-45", "svg": "", "trap": true, "extra": ""}, {"id": 33, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعداد", "title": "Stakeholders — أصحاب المصلحة (4 فئات)", "en": "Person/group/org that can affect a new system:<br>1. <strong>Project Champion:</strong> initiates, promotes, allocates time, provides resources.<br>2. <strong>Organizational Managers:</strong> know about it, budget money, encourage users to accept & use.<br>3. <strong>System Users:</strong> make decisions, hands-on activities, <strong>ultimately determine success</strong> by using/not using it.<br>4. <strong>Other stakeholders.</strong>", "ar": "احفظ دور كل واحد: الـ <strong>Champion</strong> بيبادر ويدعم بالوقت والموارد. <strong>المديرين</strong> بيصرفوا الميزانية ويشجعوا. <strong>المستخدمين</strong> هم اللي بيحسموا نجاح المشروع في الآخر!", "slide": "Lec2 p.45-48", "svg": "", "trap": false, "extra": ""}, {"id": 34, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "CIO & Project Portfolio Management", "en": "• <strong>CIO (Chief Information Officer):</strong> challenged to select projects with highest return on IT investments.<br>• <strong>Project Portfolio Management:</strong> considers different kinds of projects (large/small, high/low risk, strategic/tactical) in one org portfolio.", "ar": "إدارة محفظة المشاريع: اللجنة بتقيم كل المشاريع مع بعض لأن الميزانية محدودة (لو مشروعين عاليي الربح وبنفس المخاطر ممكن يختاروا واحد بس).", "slide": "Lec3 p.2-6", "svg": "", "trap": false, "extra": ""}, {"id": 35, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "7 طرق لتصنيف المشاريع (Classify Projects)", "en": "1. <strong>Size</strong> (# of people needed)<br>2. <strong>Cost</strong> (money needed)<br>3. <strong>Purpose</strong> (infra / strategy / ops / innovation)<br>4. <strong>Length</strong> (time to complete / deliver value)<br>5. <strong>Risk</strong> (likelihood of success/failure)<br>6. <strong>Scope</strong> (dept / division / whole corp)<br>7. <strong>Economic Value</strong> (expected money return)", "ar": "الـ 7 تصنيفات: <strong>الحجم، التكلفة، الغرض، المدة، المخاطر، النطاق (Scope)، والقيمة الاقتصادية</strong>.", "slide": "Lec3 p.3", "svg": "", "trap": false, "extra": ""}, {"id": 36, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "5 مراحل لإدارة المشروع (PM Phases)", "en": "1. Initiation<br>2. Planning<br>3. Execution<br>4. Control<br>5. Enclosure", "ar": "متتلخبطش بينها وبين الـ SDLC! مراحل <strong>إدارة المشروع</strong> 5: بداية → تخطيط → تنفيذ → تحكم → إغلاق (Enclosure). وعامل النجاح الأساسي: تقييم واقعي للعمل والإدارة حسب الخطة.", "slide": "Lec3 p.4,7", "svg": "", "trap": true, "extra": ""}, {"id": 37, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "Methodology — المنهجية (قائمة الخيارات)", "en": "A formalized approach to implementing the SDLC.<br>1. Waterfall Development<br>2. Parallel Development<br>3. V-model (variation of Waterfall)<br>4. RAD: Iterative, System Prototyping, Throwaway Prototyping<br>5. Agile Development (incl. Extreme Programming / XP)", "ar": "المنهجية هي الطريقة الرسمية لتطبيق الـ SDLC. احفظ الـ 5 عائلات والتفريعات بتاعة الـ RAD.", "slide": "Lec3 p.8", "svg": "", "trap": false, "extra": ""}, {"id": 38, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "مقارنة", "title": "Waterfall vs Parallel Development", "en": "• <strong>Waterfall:</strong> sequential phases (P→A→D→I→System) with dashed feedback to previous step.<br>• <strong>Parallel:</strong> splits after Design into <strong>subprojects (1, 2, 3)</strong> built in parallel, then combined in final Implementation.", "ar": "الـ Waterfall بيمشي مرحلة ورا التانية. الـ Parallel بيقسم الشغل بعد الـ Design لمشاريع فرعية تتنفذ <strong>بالتوازي</strong> وتندمج في الآخر.", "slide": "Lec3 p.9-10", "svg": "", "trap": false, "extra": ""}, {"id": 39, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "رسمة", "title": "V-Model (تنويعة من الـ Waterfall)", "en": "Variation of Waterfall mapping dev phases directly to testing levels:<br>• Analysis ↔ <strong>Acceptance Test</strong><br>• Design ↔ <strong>System, Integration & Unit Tests</strong><br>• Bottom: Implementation (coding)", "ar": "الـ V-model بيربط كل مرحلة تطوير بنوع الاختبار المقابل لها: Analysis بـ <strong>Acceptance</strong>، وDesign بـ <strong>System + Integration + Unit</strong>.", "slide": "Lec3 p.11", "svg": "<svg viewBox=\"0 0 320 135\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <line x1=\"50\" y1=\"22\" x2=\"132\" y2=\"114\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <line x1=\"188\" y1=\"114\" x2=\"270\" y2=\"22\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <line x1=\"88\" y1=\"20\" x2=\"232\" y2=\"20\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n  <line x1=\"110\" y1=\"48\" x2=\"210\" y2=\"48\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n  <line x1=\"112\" y1=\"68\" x2=\"208\" y2=\"68\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n  <line x1=\"116\" y1=\"88\" x2=\"204\" y2=\"88\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n  <rect x=\"18\" y=\"9\" width=\"68\" height=\"22\" rx=\"4\" fill=\"#bbf7d0\" stroke=\"#15803d\"/>\n  <text x=\"52\" y=\"23\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\">Analysis</text>\n  <rect x=\"234\" y=\"9\" width=\"76\" height=\"22\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/>\n  <text x=\"272\" y=\"23\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\">Acceptance Test</text>\n  <rect x=\"44\" y=\"54\" width=\"66\" height=\"24\" rx=\"4\" fill=\"#bbf7d0\" stroke=\"#15803d\"/>\n  <text x=\"77\" y=\"69\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\">Design</text>\n  <rect x=\"210\" y=\"37\" width=\"84\" height=\"19\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/>\n  <text x=\"252\" y=\"50\" text-anchor=\"middle\" font-size=\"7.8\" font-weight=\"700\">System Test</text>\n  <rect x=\"208\" y=\"59\" width=\"84\" height=\"19\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/>\n  <text x=\"250\" y=\"72\" text-anchor=\"middle\" font-size=\"7.8\" font-weight=\"700\">Integration Test</text>\n  <rect x=\"198\" y=\"81\" width=\"74\" height=\"19\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#1d4ed8\"/>\n  <text x=\"235\" y=\"94\" text-anchor=\"middle\" font-size=\"7.8\" font-weight=\"700\">Unit Test</text>\n  <rect x=\"115\" y=\"106\" width=\"90\" height=\"22\" rx=\"4\" fill=\"#fef08a\" stroke=\"#ca8a04\"/>\n  <text x=\"160\" y=\"120\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\">Implementation (Code)</text>\n  <text x=\"160\" y=\"16\" text-anchor=\"middle\" font-size=\"6.8\" fill=\"#475569\">Acceptance Test Design</text>\n  <text x=\"160\" y=\"45\" text-anchor=\"middle\" font-size=\"6.8\" fill=\"#475569\">System Test Design</text>\n  <text x=\"160\" y=\"65\" text-anchor=\"middle\" font-size=\"6.8\" fill=\"#475569\">Integration Test Design</text>\n  <text x=\"160\" y=\"85\" text-anchor=\"middle\" font-size=\"6.8\" fill=\"#475569\">Unit Test Design</text>\n</svg>", "trap": false, "extra": ""}, {"id": 40, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "مقارنة", "title": "أنواع الـ RAD الـ 3 (Iterative / System / Throwaway)", "en": "• <strong>Iterative Development:</strong> delivers system in versions (V1 → V2 → V3).<br>• <strong>System Prototyping:</strong> quick A-D-I loop → prototype → final system.<br>• <strong>Throwaway Prototyping:</strong> full Analysis first → quick <em>Design prototype</em> (thrown away) → full Design → Implementation.", "ar": "<strong>Iterative</strong> بيسلم نسخ متتالية. <strong>System Prototyping</strong> بيبني نسخة سريعة ويكمل عليها. <strong>Throwaway</strong> بيحلل كويس الأول ويعمل بروتوتايب للتصميم يرميه بعد ما يتعلم منه.", "slide": "Lec3 p.12-14", "svg": "", "trap": false, "extra": ""}, {"id": 41, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "فخ", "title": "عيب الـ System Prototyping!", "en": "<em>\"Lack of careful, methodical analysis prior to making design and implementation decisions.\"</em> → fundamental design limitations from inadequate understanding of true requirements early in the project.", "ar": "<strong>سؤال نظري مباشر:</strong> عيب الـ System Prototyping إن مفيش تحليل دقيق قبل التصميم والتنفيذ فبيحصل <strong>عيوب تصميم جوهرية</strong>.", "slide": "Lec3 p.13", "svg": "", "trap": true, "extra": ""}, {"id": 42, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "Agile Development & Extreme Programming (XP)", "en": "• <strong>Agile:</strong> programming-centric methodologies streamlining the SDLC; includes <strong>face-to-face communication</strong>.<br>• <strong>Extreme Programming (XP):</strong> emphasizes <strong>customer satisfaction and teamwork</strong> (light/dashed Planning, rapid A-D-I loops).", "ar": "الـ Agile بيركز على البرمجة والتواصل المباشر. الـ <strong>XP</strong> بيركز على <strong>رضا العميل والعمل الجماعي</strong>.", "slide": "Lec3 p.15-16", "svg": "", "trap": false, "extra": ""}, {"id": 43, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "6 عوامل لاختيار المنهجية (Selecting Methodology)", "en": "1. Clarity of User Requirements<br>2. Familiarity with Technology<br>3. System Complexity<br>4. System Reliability<br>5. Short Time Schedules<br>6. Schedule Visibility", "ar": "العوامل الـ 6: <strong>وضوح المتطلبات، الألفة بالتقنية، تعقيد النظام، الموثوقية (Reliability)، ضيق الوقت، ووضوح الجدول الزمني</strong>.", "slide": "Lec3 p.17", "svg": "", "trap": false, "extra": ""}, {"id": 44, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "قانون", "title": "تقدير الوقت 1: Industry Standards (%)", "en": "Typical business applications:<br>• Planning: <strong>15%</strong><br>• Analysis: <strong>20%</strong><br>• Design: <strong>35%</strong><br>• Implementation: <strong>30%</strong><br><em>Example:</em> Planning = 4 person-months → Analysis = <strong>5.33</strong>, Design = <strong>9.33</strong>, Impl = <strong>8</strong> (Total = 26.67).", "ar": "<strong>احفظ النسب: 15 - 20 - 35 - 30!</strong> القانون: احسب الإجمالي = (المرحلة ÷ نسبتها)، وبعدين اضرب في نسبة كل مرحلة! (لاحظ: Design أعلى نسبة 35% هنا!).", "slide": "Lec3 p.18", "svg": "", "trap": true, "extra": ""}, {"id": 45, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "تقدير الوقت 2: Function Point Approach", "en": "3 Steps:<br>1. Estimate system <strong>size</strong> (function points & lines of code)<br>2. Estimate <strong>effort</strong> required (person-months)<br>3. Estimate <strong>time</strong> required (months)", "ar": "طريقة نقاط الوظيفة: <strong>الحجم ← المجهود (person-months) ← الزمن (months)</strong>.", "slide": "Lec3 p.19", "svg": "", "trap": false, "extra": ""}, {"id": 46, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "Work Plan, Task Info & WBS", "en": "<strong>Task Info (10 fields):</strong> Name, Start date, Completion date, Person assigned, Deliverables, Status, Priority, Resources, Estimated time, Actual time.<br><strong>WBS (Work Breakdown Structure):</strong> Task ID hierarchy (1, 1.1, 1.1.1), Name, Duration (days), Dependency, Status.<br><em>Project Work Plan</em> adds: Assigned To, Est vs Actual dates, Duration variance.", "ar": "الـ <strong>WBS</strong> بيقسم المشروع لشجرة مهام بأرقام (1.1.1) ويحدد المدة والاعتمادية (<strong>Dependency</strong>).", "slide": "Lec3 p.30-32", "svg": "", "trap": false, "extra": ""}, {"id": 47, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "قانون", "title": "Staffing Plan — حساب عدد الفريق", "en": "<strong>Average Staff Needed</strong> = Total Person-Months of Effort ÷ Optimal Schedule (Months).<br><em>Example:</em> 40 person-months ÷ 10 months = <strong>4 full-time staff</strong>.<br>• <em>Rule:</em> Adding staff may add <strong>more overhead than labor</strong>!<br>• Use teams of <strong>8–10</strong> in a hierarchical structure.", "ar": "المتوسط = المجهود الكلي ÷ المدة المثالية. <strong>أفضل حجم فريق: 8–10 أفراد</strong> في هيكل هرمي لتقليل التعقيد وزيادة التواصل!", "slide": "Lec3 p.33-34", "svg": "", "trap": false, "extra": ""}, {"id": 48, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "Reporting Structure & Project Charter", "en": "• <strong>Project Manager</strong> → <strong>Functional Lead</strong> (manages Analysts) & <strong>Technical Lead</strong> (oversees Programmers/tech staff).<br>• <strong>Staffing Plan:</strong> kinds of people needed (technical & interpersonal skills).<br>• <strong>Project Charter:</strong> project's objectives & rules (hours, meetings, communication, updating work plan).", "ar": "فرق بين الاتنين: <strong>Staffing Plan</strong> = مواصفات الفريق. <strong>Project Charter</strong> = أهداف وقواعد المشروع وطرق التواصل.", "slide": "Lec3 p.35-36,41", "svg": "", "trap": false, "extra": ""}, {"id": 49, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "فخ", "title": "Motivation — أخطاء التحفيز (6 Don'ts)", "en": "Money is the <strong>LAST</strong> thing to use! 6 Don'ts (McConnell):<br>1. Unrealistic deadlines<br>2. Ignore good efforts (give public praise)<br>3. Low-quality product (no pride)<br>4. Give everyone the same raise (rewards mediocrity!)<br>5. Decisions without team's input (no buy-in)<br>6. Poor working conditions (lighting, desk, tech, privacy)", "ar": "أغلب مديري المشاريع متفقين إن <strong>الفلوس آخر وسيلة تحفيز</strong>! ولو كل الناس أخدت نفس الزيادة الكويس هيزعل ويحس إن المتوسط متساوي معاه.", "slide": "Lec3 p.37-38", "svg": "", "trap": true, "extra": ""}, {"id": 50, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "المكافآت الداخلية (7 Intrinsic Rewards)", "en": "1. Recognition | 2. Achievement | 3. The work itself | 4. Praise | 5. Responsibility | 6. Advancement | 7. Chance to learn new skills.<br><em>Fun slide tip:</em> try a <strong>pizza or free dinner</strong>!", "ar": "استخدم المكافآت المعنوية (<strong>Intrinsic</strong>) زي التقدير والإنجاز والثناء والمسؤولية وتعلم مهارات جديدة — ولو هتكافئ بسيط: بيتزا أو عشا مجاني!", "slide": "Lec3 p.39-40", "svg": "", "trap": false, "extra": ""}, {"id": 51, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "التعامل مع النزاعات (Handling Conflict)", "en": "1. Clearly define plans<br>2. Recognize project importance to org<br>3. Project charter listing norms & ground rules<br>4. Develop schedule commitments ahead of time<br>5. Forecast other priorities & their possible impact", "ar": "تقلل الخلافات من بدري بخطة واضحة وميثاق مشروع (Charter) وجدول وتوقع للأولويات التانية.", "slide": "Lec3 p.41-42", "svg": "", "trap": false, "extra": ""}, {"id": 52, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "مقارنة", "title": "CASE Tools — 3 أنواع", "en": "<strong>CASE</strong> = Computer-Aided Software Engineering (automates dev process).<br>• <strong>Upper CASE:</strong> used during <strong>Analysis</strong> phase.<br>• <strong>Lower CASE:</strong> used during <strong>Design</strong> phase.<br>• <strong>Integrated CASE:</strong> combines BOTH Upper & Lower CASE.", "ar": "<strong>سهلة وبتيجي MCQ:</strong> Upper = <strong>Analysis</strong>، Lower = <strong>Design</strong>، Integrated = <strong>الاتنين</strong>!", "slide": "Lec3 p.43", "svg": "", "trap": true, "extra": ""}, {"id": 53, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "Standards & Project Binder (Documentation)", "en": "• <strong>Standards:</strong> formal file-naming rules, forms indicating goals reached (blueprint), programming guidelines (variables, regions, comments).<br>• <strong>Project Binder:</strong> contains ALL deliverables & internal communication (the history of the project) — continually updated while details are fresh!", "ar": "ملف المشروع (<strong>Project Binder</strong>) بيلم كل الـ deliverables والمراسلات كسجل تاريخي للمشروع، وبيتحدث أول بأول.", "slide": "Lec3 p.44-45", "svg": "", "trap": false, "extra": ""}, {"id": 54, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "مثلث المفاضلات (Project Trade-offs)", "en": "The science/art of project management is making trade-offs (مفاضلات) among:<br>1. <strong>Size</strong> of the system<br>2. <strong>Time</strong> to complete<br>3. <strong>Cost</strong> of the project", "ar": "إدارة المشروع = فن الموازنة بين <strong>الحجم والوقت والتكلفة</strong>.", "slide": "Lec3 p.46", "svg": "", "trap": false, "extra": ""}, {"id": 55, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "Gantt Chart", "en": "A project management tool showing: Task ID, Task Name, Duration, Start Date, Finish Date, Predecessors (dependencies), and Resource Names.", "ar": "مخطط جانت بيعرض المهام ومدتها وتواريخ بدايتها ونهايتها والاعتماديات (<strong>Predecessors</strong>) والموارد.", "slide": "Lec3 p.47", "svg": "", "trap": false, "extra": ""}, {"id": 56, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "أرقام", "title": "هامش الخطأ في التقديرات (Boehm Margins of Error)", "en": "• Planning — <strong>System request:</strong> Cost <strong>400%</strong> | Time <strong>60%</strong><br>• Planning — <strong>Project plan:</strong> Cost <strong>100%</strong> | Time <strong>25%</strong><br>• Analysis — <strong>System proposal:</strong> Cost <strong>50%</strong> | Time <strong>15%</strong><br>• Design — <strong>System specs:</strong> Cost <strong>25%</strong> | Time <strong>10%</strong>", "ar": "<strong>أرقام مهمة!</strong> كل ما نتقدم في المشروع المعلومات بتزيد ونسبة الخطأ بتقل: التكلفة <strong>400 → 100 → 50 → 25</strong>، والوقت <strong>60 → 25 → 15 → 10</strong>!", "slide": "Lec3 p.48-49", "svg": "", "trap": true, "extra": ""}, {"id": 57, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "فخ", "title": "Scope Creep — زحف النطاق", "en": "<strong>The MOST COMMON reason for schedule and cost overruns!</strong> Occurs after the project is underway. Manager should allow ONLY <strong>absolutely necessary</strong> requirements after project begins.", "ar": "<strong>Scope Creep</strong> هو <strong>أشهر سبب</strong> لتجاوز الوقت والتكلفة (إضافة متطلبات جديدة أثناء الشغل)!", "slide": "Lec3 p.51", "svg": "", "trap": true, "extra": ""}, {"id": 58, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "Timeboxing (+ 6 خطوات)", "en": "Fix the deadline, reduce functionality if needed, skip 'finishing touches'.<br>1. Set delivery date<br>2. Prioritize functionality<br>3. Build core (most important)<br>4. Postpone what doesn't fit<br>5. Deliver core system<br>6. Repeat steps 3–5 for refinements & enhancements", "ar": "تحديد الوقت (<strong>Timeboxing</strong>): بتثبت الموعد وتقلل المزايا لو لزم الأمر — تبني <strong>الأساسي (Core)</strong> وتأجل الباقي للنسخ الجاية.", "slide": "Lec3 p.53-54", "svg": "", "trap": false, "extra": ""}, {"id": 59, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "Managing Risk (3 خطوات + عناصر التقييم)", "en": "3 Steps:<br>1. Risk assessment (feasibility analysis)<br>2. Actions to reduce risk<br>3. Revised assessment<br><strong>Risk Assessment format:</strong> Risk description, Likelihood/probability, Potential impact, Ways to address risk.", "ar": "إدارة المخاطر: تقييم ← إجراءات تقليل الخطر ← إعادة تقييم. لكل خطر اكتب: الوصف، الاحتمالية، التأثير، وخطة التعامل.", "slide": "Lec3 p.55-56", "svg": "", "trap": false, "extra": ""}, {"id": 60, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "مرحلة التحليل (3 خطوات + المخرج)", "en": "Analysis = breaking a whole into its parts to understand nature, functions & interrelationships. Inputs = Planning deliverables.<br>3 Steps:<br>1. Understand existing situation (<strong>as-is system</strong>)<br>2. Identify improvements<br>3. Define requirements for new system (<strong>to-be system</strong>)<br><strong>Final Deliverable:</strong> <strong>System Proposal</strong> (presented via <em>system walk-through</em>).", "ar": "التحليل: افهم الحالي (<strong>as-is</strong>) ← حدد التحسينات ← عرّف الجديد (<strong>to-be</strong>). المخرج النهائي = <strong>System Proposal</strong> في جلسة <strong>walk-through</strong>.", "slide": "Lec4 p.2-4", "svg": "", "trap": false, "extra": ""}, {"id": 61, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "ما هو الـ Requirement؟ (5 أبعاد)", "en": "Transforms System Request into a detailed, precise list. Describes:<br>1. <strong>Business</strong> reqs (what business needs)<br>2. <strong>User</strong> reqs (what users need to do)<br>3. <strong>Functional</strong> reqs (what SW does: <em>Processes + Data</em>)<br>4. <strong>Non-functional</strong> reqs (system characteristics)<br>5. <strong>System</strong> reqs (how built)", "ar": "الـ Requirement عبارة بتوضح إيه اللي النظام لازم يعمله أو الصفات اللي لازم يمتلكها. (المادة بتركز على الوظيفية وغير الوظيفية).", "slide": "Lec4 p.5-6", "svg": "", "trap": false, "extra": ""}, {"id": 62, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "مقارنة", "title": "Functional Requirements (نوعان)", "en": "• <strong>Process-oriented:</strong> a process the system must <em>perform/do</em> (e.g., review order history, check inventory availability, view schedule while registering).<br>• <strong>Information-oriented:</strong> information the system must <em>contain</em> (e.g., retain order history 3 yrs, real-time inventory levels, budgeted vs actual sales).", "ar": "<strong>المتطلبات الوظيفية نوعين:</strong> <strong>إجرائية (Process)</strong> = فعل بيعمله النظام. <strong>معلوماتية (Information)</strong> = بيانات بيحتفظ بيها النظام.", "slide": "Lec4 p.7", "svg": "", "trap": false, "extra": ""}, {"id": 63, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "Nonfunctional Requirements (4 أنواع)", "en": "1. <strong>Operational:</strong> physical & technical environment (handhelds, integrate w/ inventory, any web browser, wireless printers).<br>2. <strong>Performance:</strong> speed, capacity, reliability (≤2s, within 5 min, 24/7/365, 300 users).<br>3. <strong>Security:</strong> authorized access & conditions (managers only, business hours, virus/Trojan safeguards).<br>4. <strong>Cultural & Political:</strong> culture, politics, laws, company policy (currency, Dell-only policy, Data Protection Act, lemon law).", "ar": "<strong>سؤال مضمون!</strong> احفظ الـ 4: <strong>Operational</strong> (أجهزة وتكامل)، <strong>Performance</strong> (سرعة/سعة/اعتمادية)، <strong>Security</strong> (صلاحيات وحماية)، <strong>Cultural & Political</strong> (قوانين، عملات، سياسات شركة).", "slide": "Lec4 p.8,10", "svg": "", "trap": true, "extra": ""}, {"id": 64, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "فخ", "title": "تحديد المتطلبات + الأثر الجانبي لجمعها", "en": "• Needs <strong>BOTH business & IT perspectives</strong> working together; evolves over time.<br>• Important <strong>side effects</strong> of elicitation:<br>  1. Building <strong>political support</strong> for the project<br>  2. Establishing <strong>trust</strong> between project team and users<br><em>Note:</em> Summary says <strong>5</strong> techniques (slides detail <strong>4</strong>: Interviews, Questionnaires, Document Analysis, Observation; 5th in textbook = JAD).", "ar": "تجميع المتطلبات ليه ميزتين جانبيتين مهمتين: <strong>دعم سياسي + بناء ثقة</strong> مع المستخدمين. (لاحظ إن السلايد الملخصة بتقول 5 تقنيات والمشروح فعلياً 4!).", "slide": "Lec4 p.9,11,47", "svg": "", "trap": true, "extra": ""}, {"id": 65, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "التقنية 1: Interviews — الـ 5 خطوات", "en": "<strong>MOST COMMONLY USED</strong> requirements elicitation technique!<br>1. Selecting Interviewees<br>2. Designing Interview Questions<br>3. Preparing for the Interview<br>4. Conducting the Interview<br>5. Post-Interview Follow-up", "ar": "المقابلات هي <strong>أشهر وأكثر تقنية مستخدمة</strong>! احفظ خطواتها الـ 5 بالترتيب.", "slide": "Lec4 p.12", "svg": "", "trap": false, "extra": ""}, {"id": 66, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "مقارنة", "title": "اختيار الأشخاص: الموظفين vs المديرين", "en": "Include people at different org levels (managers, users, stakeholders).<br>• <strong>Lower-level employees:</strong> details of <strong>daily processes</strong>.<br>• <strong>Managers:</strong> <strong>broad, policy-oriented</strong> questions & strategic vision.<br><em>Advice:</em> avoid questions outside their area of knowledge!", "ar": "متسألش المدير في تفاصيل الشغل اليومي ولا الموظف في السياسات العليا! كل واحد في حدود معرفته.", "slide": "Lec4 p.13,15", "svg": "", "trap": false, "extra": ""}, {"id": 67, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "مقارنة", "title": "أنواع أسئلة المقابلة (3 أنواع)", "en": "• <strong>Closed-Ended:</strong> specific facts/numbers (\"How many orders/day?\").<br>• <strong>Open-Ended:</strong> broad opinions/ideas (\"What problems daily?\").<br>• <strong>Probing:</strong> follow-ups to dig deeper (\"Why?\", \"Give an example?\", \"Explain more?\").<br><em>No type is better; usually combine all three!</em>", "ar": "<strong>مغلقة</strong> (أرقام وحقائق)، <strong>مفتوحة</strong> (رأي ومشاكل)، <strong>استقصائية Probing</strong> (ليه؟ اديني مثال؟). مفيش نوع أحسن من التاني وبندمجهم.", "slide": "Lec4 p.14", "svg": "", "trap": false, "extra": ""}, {"id": 68, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "مقارنة", "title": "Unstructured vs Structured Interview", "en": "• <strong>Unstructured:</strong> <strong>initial stage</strong> when as-is process is unclear; broad, roughly defined, <em>general questions</em>.<br>• <strong>Structured:</strong> <strong>later stage</strong> when process is understood; <em>very specific</em> pre-developed questions (e.g., how credit request is approved).", "ar": "<strong>غير المهيكلة (Unstructured)</strong> = في الأول لما الدنيا مش واضحة. <strong>المهيكلة (Structured)</strong> = بعدين لما تكون فاهم ومحتاج تفاصيل دقيقة بأسئلة متحضرة.", "slide": "Lec4 p.16-17", "svg": "", "trap": false, "extra": ""}, {"id": 69, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "رسمة", "title": "Top-Down vs Bottom-Up Interview", "en": "• <strong>Top-Down:</strong> High-level (general) → Medium → Low-level (specific). <strong>Most common approach!</strong><br>• <strong>Bottom-Up:</strong> Low-level → High-level. Used when analyst already gathered lots of info and just needs to <strong>fill in holes</strong> with details.", "ar": "<strong>Top-Down</strong> (من العام للخاص) هو <strong>الأكثر شيوعاً</strong>. <strong>Bottom-Up</strong> لما تكون جامع معلومات كتير وبتسد ثغرات.", "slide": "Lec4 p.19", "svg": "<svg viewBox=\"0 0 290 112\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <polygon points=\"145,10 218,98 72,98\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n  <line x1=\"120\" y1=\"40\" x2=\"170\" y2=\"40\" stroke=\"#60a5fa\" stroke-width=\"1.2\"/>\n  <line x1=\"96\" y1=\"68\" x2=\"194\" y2=\"68\" stroke=\"#60a5fa\" stroke-width=\"1.2\"/>\n  <text x=\"145\" y=\"32\" text-anchor=\"middle\" font-size=\"7.8\" font-weight=\"700\" fill=\"#1e3a8a\">High-level (General)</text>\n  <text x=\"145\" y=\"57\" text-anchor=\"middle\" font-size=\"7.8\" font-weight=\"700\" fill=\"#1e3a8a\">Medium (Moderate)</text>\n  <text x=\"145\" y=\"86\" text-anchor=\"middle\" font-size=\"7.8\" font-weight=\"700\" fill=\"#1e3a8a\">Low-level (Specific)</text>\n  <line x1=\"56\" y1=\"18\" x2=\"56\" y2=\"90\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"56,95 51,86 61,86\" fill=\"#dc2626\"/>\n  <text x=\"29\" y=\"50\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"800\" fill=\"#dc2626\">Top-</text>\n  <text x=\"29\" y=\"60\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"800\" fill=\"#dc2626\">Down</text>\n  <line x1=\"234\" y1=\"90\" x2=\"234\" y2=\"18\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <polygon points=\"234,13 229,22 239,22\" fill=\"#059669\"/>\n  <text x=\"263\" y=\"50\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"800\" fill=\"#059669\">Bottom-</text>\n  <text x=\"263\" y=\"60\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"800\" fill=\"#059669\">Up</text>\n</svg>", "trap": false, "extra": ""}, {"id": 70, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "خطوات المقابلة 3 و 4 و 5 (+ Facts vs Opinions)", "en": "• <strong>3. Preparing:</strong> General plan, confirm knowledge areas, set priorities; prepare interviewee (schedule, reason, topics).<br>• <strong>4. Conducting:</strong> Professional & unbiased, record all, verify understanding, <strong>separate FACTS from OPINIONS</strong> (\"too many\" = opinion → ask \"how many/day?\" = fact!), allow questions & next steps.<br>• <strong>5. Post-Interview:</strong> Write <strong>interview report</strong> (notes) → send to interviewee for clarification & updates.", "ar": "نقطة امتحان كلاسيكية: في المقابلة لازم <strong>تفصل الحقائق عن الآراء</strong> باستخدام سؤال Probing! وفي الآخر تبعت <strong>تقرير المقابلة</strong> عشان يراجعه.", "slide": "Lec4 p.21-23", "svg": "", "trap": true, "extra": ""}, {"id": 71, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "التقنية 2: Questionnaires (4 خطوات)", "en": "Set of written questions to obtain info from individuals:<br>1. <strong>Selecting participants</strong> (representative sample)<br>2. <strong>Designing</strong> the questionnaire<br>3. <strong>Administering</strong> (improve response rates)<br>4. <strong>Follow-up</strong> (develop a report)", "ar": "الاستبيان = أسئلة مكتوبة لعينة ممثلة من الناس. خطواته 4: اختيار عينة ← تصميم ← توزيع وتجميع ← تقرير متابعة.", "slide": "Lec4 p.34", "svg": "", "trap": false, "extra": ""}, {"id": 72, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "9 قواعد لتصميم استبيان جيد (Good Design)", "en": "1. Begin with nonthreatening & interesting questions<br>2. Group items into logical sections<br>3. <strong>Do NOT put important items at very end</strong><br>4. Do NOT crowd page<br>5. <strong>Avoid abbreviations</strong><br>6. Avoid biased/suggestive items<br>7. Number questions<br>8. <strong>Pretest</strong> to find confusing questions<br>9. Provide <strong>anonymity</strong>", "ar": "بتيجي <strong>صح وغلط / اختر</strong>! ركز في: الأسئلة المهمة مش في الآخر، ابعد عن الاختصارات والتحيز، جربه الأول (Pretest)، واخفي هوية المجيب.", "slide": "Lec4 p.35", "svg": "", "trap": false, "extra": ""}, {"id": 73, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "التقنية 3: Document Analysis", "en": "Used to understand the <strong>as-is system</strong>. Forms, reports, policy manuals, org charts show the <strong>formal</strong> system. Real/<strong>informal</strong> system differs → reveals what needs change.<br><strong>Indicator of change needed:</strong> users create new forms or alter existing forms/reports!", "ar": "تحليل المستندات بيكشف الفرق بين النظام <strong>الرسمي (Formal)</strong> و<strong>الفعلي (Informal)</strong>. العلامة إن النظام محتاج تغيير = لما الموظفين يخترعوا أو يعدلوا في الفورمز!", "slide": "Lec4 p.36", "svg": "", "trap": true, "extra": ""}, {"id": 74, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "مقارنة", "title": "التقنية 4: Observation (ميزة وعيب)", "en": "Act of watching processes being performed.<br>• <strong>Pro:</strong> powerful insight into as-is & checks validity of info from other sources.<br>• <strong>Con:</strong> people tend to be <strong>extremely careful in their behaviors when being watched</strong>.", "ar": "الملاحظة بتراجع صحة الكلام اللي اتقال، بس عيبها إن <strong>الناس بتغير سلوكها وتاخد بالها أوي لما تحس إنها متراقبة</strong>.", "slide": "Lec4 p.37", "svg": "", "trap": false, "extra": ""}, {"id": 75, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "Problem Analysis (مقدمة الاستراتيجيات)", "en": "Asking users to identify problems & solutions. Improvements tend to be <strong>small and incremental</strong>: effective for efficiency/ease of use, but <strong>minor business value</strong>.", "ar": "تحليل المشاكل بيجيب تحسينات <strong>صغيرة وتدريجية (incremental)</strong> — حلوة للسهولة والكفاءة بس قيمتها للبيزنس محدودة.", "slide": "Lec4 p.38", "svg": "", "trap": false, "extra": ""}, {"id": 76, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 1: Root Cause Analysis", "en": "Focuses on <strong>problems FIRST rather than solutions</strong> (dig deep to find root cause before fixing — e.g., lightbulb burning out prematurely vs end of life).", "ar": "<strong>تحليل السبب الجذري:</strong> الكلمة المفتاحية = ركز على <strong>المشكلة الأول قبل الحل</strong>!", "slide": "Lec4 p.39", "svg": "", "trap": false, "extra": ""}, {"id": 77, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 2: Duration Analysis", "en": "Examines <strong>time</strong> to perform each step vs total overall process time. Big gap = process is badly <strong>fragmented</strong>.<br><strong>Solutions:</strong> 1) <strong>Process integration</strong> (fewer people), 2) <strong>Parallelization</strong>.", "ar": "<strong>تحليل المدة:</strong> الكلمة المفتاحية = <strong>الوقت</strong>! لو فرق كبير بين وقت الخطوات والوقت الكلي يبقى العملية مفتتة — الحل: دمج أو توازي.", "slide": "Lec4 p.40", "svg": "", "trap": false, "extra": ""}, {"id": 78, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 3: Activity-Based Costing (ABC)", "en": "Examines the <strong>cost</strong> of each major process/step (e.g., paper communication). Considers <strong>BOTH direct AND indirect costs</strong>. Focus improvement on most costly steps.", "ar": "<strong>التكلفة على أساس النشاط:</strong> الكلمة المفتاحية = <strong>التكلفة (مباشرة وغير مباشرة)</strong>! ركز على أغلى خطوات.", "slide": "Lec4 p.41", "svg": "", "trap": false, "extra": ""}, {"id": 79, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 4: Informal Benchmarking", "en": "Studying how <strong>other organizations</strong> perform a process. Common for <strong>customer-facing</strong> processes. Analysts visit other orgs <em>as customers</em> to watch.", "ar": "<strong>المقارنة المرجعية غير الرسمية:</strong> تروح تنافس/تشوف <strong>مؤسسات تانية كعميل</strong> (مناسبة للعمليات اللي بتواجه العميل).", "slide": "Lec4 p.42", "svg": "", "trap": false, "extra": ""}, {"id": 80, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 5: Outcome Analysis", "en": "Focuses on understanding <strong>fundamental outcomes</strong> that provide <strong>value to customers</strong> (\"what could the org enable the customer to do?\").", "ar": "<strong>تحليل المخرجات:</strong> الكلمة المفتاحية = <strong>القيمة النهائية للعميل</strong>!", "slide": "Lec4 p.43", "svg": "", "trap": false, "extra": ""}, {"id": 81, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 6: Technology Analysis (خطوتان)", "en": "1. Analysts & managers list important/interesting <strong>technologies</strong>.<br>2. Group identifies how each technology might be applied to business & how business benefits.", "ar": "<strong>تحليل التقنية:</strong> تعمل ليستة <strong>تكنولوجيات</strong> وتدرس إزاي تطبق كل واحدة في البيزنس.", "slide": "Lec4 p.44", "svg": "", "trap": false, "extra": ""}, {"id": 82, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "استراتيجية 7: Activity Elimination", "en": "Analysts & managers identify how to <strong>eliminate each and every activity</strong>, how function could operate without it, and what effects would occur.<br><em>Note:</em> No single strategy is inherently better; pick to fit project!", "ar": "<strong>حذف الأنشطة:</strong> تتخيل لو <strong>لغينا كل نشاط</strong> بالكامل إيه اللي هيحصل وهل الشغل يمشي بدونه؟", "slide": "Lec4 p.45-46", "svg": "", "trap": false, "extra": ""}, {"id": 83, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "تعريف", "title": "Use Case & Event-Driven Modeling", "en": "• Expresses <strong>user requirements</strong> in Analysis phase; text-based, easy for users; flows into DFDs & ERDs.<br>• <strong>Event-driven modeling:</strong> everything in the system is a response to some <strong>triggering event</strong>.<br>• Often created in <strong>interviews</strong> or <strong>JAD sessions</strong>.", "ar": "الـ Use Case بتعبر عن تفاعل المستخدم مع النظام واستجابات النظام. كل حاجة في النموذج ده مبنية على رد فعل لحدث (<strong>Trigger</strong>).", "slide": "Lec5 p.2-3,24", "svg": "", "trap": false, "extra": ""}, {"id": 84, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "تعداد", "title": "المعلومات الأساسية للـ Use Case (Basic Info)", "en": "• Name & ID number (e.g., UC-2)<br>• Brief Description<br>• Priority (relative significance)<br>• <strong>Actor:</strong> a <strong>person, another system, or hardware device</strong> interacting for a useful goal.<br>• <strong>Trigger:</strong> event starting the UC — Type: <strong>External</strong> or <strong>Temporal</strong> (time).", "ar": "خُد بالك: الـ <strong>Actor</strong> مش شرط إنسان — ممكن يكون <strong>نظام تاني أو جهاز هاردوير</strong>! والـ Trigger نوعين: خارجي (<strong>External</strong>) أو زمني (<strong>Temporal</strong>).", "slide": "Lec5 p.4-5", "svg": "", "trap": true, "extra": ""}, {"id": 85, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "تعريف", "title": "Preconditions & Postconditions", "en": "• <strong>Preconditions:</strong> state the system must be in <strong>before</strong> the use case commences.<br>• <strong>Postconditions:</strong> final product of the use case (also define the <strong>preconditions for the next use case</strong> in a chain!).", "ar": "<strong>Pre</strong> = شرط البداية. <strong>Post</strong> = النتيجة النهائية (وهي نفسها شرط بداية الـ Use Case اللي بعدها!).", "slide": "Lec5 p.6,9,13", "svg": "", "trap": false, "extra": ""}, {"id": 86, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "مقارنة", "title": "Normal vs Alternative Courses vs Exceptions", "en": "• <strong>Normal Course:</strong> major happy-path steps + I/O.<br>• <strong>Alternative Courses:</strong> branches in logic that <strong>ALSO lead to a SUCCESSFUL conclusion</strong>!<br>• <strong>Exceptions:</strong> unusual occurrences / <strong>ERRORS</strong> (NOT normal branches) leading to an <strong>UNSUCCESSFUL result</strong>!", "ar": "<strong>سؤال امتحان مضمون!</strong> الفرق القاتل: <strong>Alternative Course</strong> = مسار بديل بيوصل لنجاح (زي يأخد الكمية المتاحة). <strong>Exception</strong> = خطأ أو حالة شاذة بتوقف العملية وتوصل لفشل!", "slide": "Lec5 p.7-8,10", "svg": "", "trap": true, "extra": ""}, {"id": 87, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "تعداد", "title": "Summary I/O + أقسام إضافية اختيارية", "en": "• <strong>Summary of Inputs & Outputs:</strong> table of major inputs (with Source) and outputs (with Destination).<br>• <strong>Additional Issues (optional):</strong> Frequency of use, Business rules, Special requirements, Assumptions, Notes & issues.", "ar": "جدول الـ I/O ده اللي بتاخد منه الأسهم عشان ترسم الـ <strong>Context Diagram</strong> والـ <strong>DFD Fragments</strong> في شابتر 5!", "slide": "Lec5 p.11-12", "svg": "", "trap": false, "extra": ""}, {"id": 88, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "تعريف", "title": "Chain of Use Cases", "en": "Smaller, focused use cases linked sequentially: Postconditions of one = Preconditions of next.<br><em>Example:</em> Obtain a chemical = <strong>Authenticate & validate</strong> → <strong>Request a chemical</strong> → <strong>Pick up chemical</strong>.", "ar": "بتقسم العملية الكبيرة لـ Use Cases صغيرة متسلسلة زي حلقات السلسلة.", "slide": "Lec5 p.6,13", "svg": "", "trap": false, "extra": ""}, {"id": 89, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "مقارنة", "title": "Full-Dressed vs Casual Use Case", "en": "• <strong>Full-dressed:</strong> very thorough, detailed, highly structured (separate Alternative Courses, Information for Steps, Summary I/O table).<br>• <strong>Casual:</strong> shorter, informal (inline branches like 2a/2b inside Normal Course, no I/O table).", "ar": "الـ <strong>Full-dressed</strong> مفصل جداً ورسمي، الـ <strong>Casual</strong> مبسط وسريع.", "slide": "Lec5 p.14-15", "svg": "", "trap": false, "extra": ""}, {"id": 90, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "مقارنة", "title": "Use Cases vs Functional Requirements", "en": "• <strong>Use Case:</strong> conveys the <strong>USER's</strong> point of view (informal, easy).<br>• <strong>Functional Requirements:</strong> conveys the <strong>DEVELOPER's</strong> point of view (more detail, back-end processing, \"The system shall...\").<br>• Analyst <strong>revises</strong> initial FRs after writing use cases!", "ar": "الـ Use Case = <strong>وجهة نظر المستخدم</strong>. الـ Functional Requirements = <strong>وجهة نظر المطور</strong> (تفاصيل الـ back-end). وبنرجع نعدل الـ FRs بعد كتابة الـ Use Cases.", "slide": "Lec5 p.16,22", "svg": "", "trap": true, "extra": ""}, {"id": 91, "lec": "Lec5", "ch": "Ch 4 — Use Case Analysis", "cat": "تعداد", "title": "4 خطوات لبناء الـ Use Cases (+ قاعدة الـ 9!)", "en": "1. <strong>Identify major use cases</strong> (name, desc, trigger; ask <em>who, what, when, where</em>). <strong>&gt; 9 use cases → group into packages!</strong><br>2. <strong>Identify major steps</strong> (ask <em>how</em>; forms, reports, tools: paper/email/phone).<br>3. <strong>Identify elements within steps</strong> (triggers, inputs, outputs, what if unavailable).<br>4. <strong>Confirm the use case</strong> — have the user <strong>ROLE-PLAY</strong> the use case!", "ar": "احفظ الرقمين والكلمة: لو أكتر من <strong>9</strong> Use Cases حطهم في <strong>Packages</strong>! والخطوة 4 التأكيد عن طريق إن المستخدم يعمل <strong>Role-play</strong>!", "slide": "Lec5 p.18-21,24", "svg": "", "trap": true, "extra": ""}, {"id": 92, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "مقارنة", "title": "Process Model & Logical vs Physical DFD", "en": "• <strong>Process Model:</strong> graphical representation of how business system should operate (as-is or to-be, computerized or not).<br>• <strong>Logical Process Model:</strong> describes processes <strong>WITHOUT</strong> suggesting <em>how</em> conducted.<br>• <strong>Physical Process Model:</strong> provides info needed to <strong>build</strong> the system.", "ar": "<strong>Logical</strong> = بيعمل <strong>إيه</strong> (من غير تفاصيل تنفيذ). <strong>Physical</strong> = هيتبني <strong>إزاي</strong> عملياً.", "slide": "Lec6 p.2-3", "svg": "", "trap": false, "extra": ""}, {"id": 93, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعريف", "title": "العناصر الـ 4 للـ DFD (وقواعد التسمية)", "en": "1. <strong>Process:</strong> activity/function | Number + <strong>Verb phrase</strong> | ≥1 out, usually ≥1 in.<br>2. <strong>Data Flow:</strong> piece/collection of data | <strong>Noun</strong> | connects to ≥1 process.<br>3. <strong>Data Store:</strong> stored data | D# + <strong>Noun</strong> | ≥1 in, usually ≥1 out.<br>4. <strong>External Entity:</strong> person/org/unit/external system | <strong>Noun</strong> | ≥1 in OR out.", "ar": "<strong>احفظها صم:</strong> الـ Process اسمها <strong>فعل (Verb phrase)</strong>! التلاتة التانيين (Flow / Store / Entity) أسماؤهم <strong>أسماء (Nouns)</strong>!", "slide": "Lec6 p.5-6", "svg": "", "trap": true, "extra": ""}, {"id": 94, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "رسمة", "title": "أشكال رموز DFD: Gane & Sarson vs DeMarco & Yourdan", "en": "• Process: Rounded rectangle w/ top bar (G&S) vs <strong>Circle</strong> (D&Y)<br>• Data Flow: Arrow (both)<br>• Data Store: Open-right box w/ D# (G&S) vs <strong>Two parallel lines</strong> (D&Y)<br>• External Entity: Rectangle (both)", "ar": "قارن بين المدرستين بالرسم! خصوصاً شكل الـ Process (مستطيل مدوّر vs دايرة) والـ Data Store (مقفول من الشمال ومفتوح من اليمين vs خطين متوازيين).", "slide": "Lec6 p.6", "svg": "<svg viewBox=\"0 0 320 140\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <text x=\"54\" y=\"13\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\" fill=\"#334155\">Element</text>\n  <text x=\"155\" y=\"13\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\" fill=\"#be123c\">Gane &amp; Sarson</text>\n  <text x=\"262\" y=\"13\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\" fill=\"#1d4ed8\">DeMarco &amp; Yourdan</text>\n  <line x1=\"4\" y1=\"18\" x2=\"316\" y2=\"18\" stroke=\"#cbd5e1\"/>\n  <!-- Process -->\n  <text x=\"54\" y=\"40\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\">Process</text>\n  <rect x=\"128\" y=\"23\" width=\"54\" height=\"28\" rx=\"6\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.4\"/>\n  <line x1=\"128\" y1=\"32\" x2=\"182\" y2=\"32\" stroke=\"#be123c\" stroke-width=\"1\"/>\n  <text x=\"155\" y=\"30\" text-anchor=\"middle\" font-size=\"6.5\" font-weight=\"700\">1</text>\n  <text x=\"155\" y=\"44\" text-anchor=\"middle\" font-size=\"7\">Name</text>\n  <circle cx=\"262\" cy=\"37\" r=\"15\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <text x=\"262\" y=\"40\" text-anchor=\"middle\" font-size=\"7\">Name</text>\n  <!-- Data Flow -->\n  <text x=\"54\" y=\"72\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\">Data Flow</text>\n  <line x1=\"125\" y1=\"69\" x2=\"182\" y2=\"69\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"186,69 178,65 178,73\" fill=\"#334155\"/>\n  <text x=\"155\" y=\"65\" text-anchor=\"middle\" font-size=\"6.5\">Noun</text>\n  <line x1=\"232\" y1=\"69\" x2=\"289\" y2=\"69\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  <polygon points=\"293,69 285,65 285,73\" fill=\"#334155\"/>\n  <text x=\"262\" y=\"65\" text-anchor=\"middle\" font-size=\"6.5\">Noun</text>\n  <!-- Data Store -->\n  <text x=\"54\" y=\"102\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\">Data Store</text>\n  <path d=\"M123,88 L187,88 M123,108 L187,108 M123,88 L123,108 M140,88 L140,108\" stroke=\"#be123c\" stroke-width=\"1.4\" fill=\"none\"/>\n  <text x=\"131\" y=\"101\" text-anchor=\"middle\" font-size=\"6.8\" font-weight=\"700\">D1</text>\n  <text x=\"163\" y=\"101\" text-anchor=\"middle\" font-size=\"7\">Name</text>\n  <line x1=\"230\" y1=\"88\" x2=\"294\" y2=\"88\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <line x1=\"230\" y1=\"108\" x2=\"294\" y2=\"108\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <text x=\"262\" y=\"101\" text-anchor=\"middle\" font-size=\"7\">D1 Name</text>\n  <!-- External Entity -->\n  <text x=\"54\" y=\"128\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\">External Entity</text>\n  <rect x=\"130\" y=\"116\" width=\"50\" height=\"19\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.4\"/>\n  <text x=\"155\" y=\"128\" text-anchor=\"middle\" font-size=\"7\">Name</text>\n  <rect x=\"237\" y=\"116\" width=\"50\" height=\"19\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n  <text x=\"262\" y=\"128\" text-anchor=\"middle\" font-size=\"7\">Name</text>\n</svg>", "trap": false, "extra": ""}, {"id": 95, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "حقول الـ CASE Repository لعناصر الـ DFD", "en": "• <strong>Process:</strong> Label, Type, Desc, Process #, Process desc (Structured English), Notes.<br>• <strong>Flow/Store:</strong> Label, Type, Desc, <strong>Alias</strong>, <strong>Composition</strong>, Notes.<br>• <strong>Entity:</strong> Label, Type, Desc, Alias, Entity desc, Notes.", "ar": "الفرق المميز في CASE fields: الـ Process فيها <strong>Process # و Structured English</strong>. الـ Flow وStore فيهما <strong>Composition</strong> (مكونات البيانات) و<strong>Alias</strong>.", "slide": "Lec6 p.6", "svg": "", "trap": false, "extra": ""}, {"id": 96, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "مستويات الـ DFD (Decomposition Hierarchy)", "en": "• <strong>Context Diagram (Diagram 0):</strong> entire system as <strong>1 process (#0)</strong>; NO data stores!<br>• <strong>Level 0 DFD:</strong> ALL major processes, stores, entities. <strong>ONE and ONLY ONE</strong> Level 0 per model!<br>• <strong>Level 1 DFD:</strong> decomposes each L0 process (count = # of L0 processes).<br>• <strong>Level 2 DFD:</strong> decomposes 1 L1 process (e.g., 4.3 → 4.3.1, 4.3.2...).", "ar": "التسلسل الهرمي: <strong>Context (#0 بدون مخازن) ← Level 0 (واحدة فقط!) ← Level 1 (لكل عملية في L0) ← Level 2</strong>.", "slide": "Lec6 p.7-13,19", "svg": "", "trap": true, "extra": ""}, {"id": 97, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعريف", "title": "Balancing — التوازن بين مستويات الـ DFD", "en": "Ensuring ALL information presented in a DFD at one level is accurately represented in the next lower level. The set of <strong>children and the parent are identical</strong> — different ways of looking at the same thing!", "ar": "<strong>Balancing:</strong> كل سهم داخل أو خارج من عملية أم لازم يظهر بنفس المعنى في المستوى الأصغر منها! (الأم = مجموع أولادها).", "slide": "Lec6 p.10-13", "svg": "", "trap": false, "extra": ""}, {"id": 98, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعريف", "title": "Alternative Data Flows & Process Descriptions", "en": "• <strong>Alternative Data Flows:</strong> show BOTH flows leaving process under different conditions; explain why in process description.<br>• <strong>3 Process Description Techniques</strong> (complex logic):<br>  1. <strong>Structured English</strong><br>  2. <strong>Decision Trees</strong><br>  3. <strong>Decision Tables</strong>", "ar": "لو عملية ليها مخرجين بديلين حسب شرط ارسم الاتنين! ولو المنطق معقد اشرحه بواحدة من الـ 3: <strong>Structured English، Decision Trees، Decision Tables</strong>.", "slide": "Lec6 p.14-15", "svg": "", "trap": false, "extra": ""}, {"id": 99, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "5 خطوات لإنشاء الـ DFDs", "en": "1. Build the <strong>Context Diagram</strong><br>2. Create <strong>DFD Fragments</strong> for each use case<br>3. Organize fragments into <strong>Level 0 Diagram</strong><br>4. Develop <strong>Level 1 DFDs</strong> (from UC steps; decompose to L2, L3... if needed)<br>5. <strong>Validate</strong> the set of DFDs", "ar": "خطوات الرسم بالترتيب: <strong>Context ← Fragments ← Level 0 ← Level 1/2 ← Validate</strong>.", "slide": "Lec6 p.18", "svg": "", "trap": false, "extra": ""}, {"id": 100, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "قواعد الـ Context Diagram و DFD Fragment", "en": "• <strong>Context Diagram:</strong> 1 process (#0), all UC I/O as flows, external entities, <strong>NO data stores!</strong><br>• <strong>DFD Fragment:</strong> 1 per UC (name, ID, major I/O — <strong>ignore steps!</strong>). Any info given to user must come from a data store. Layout: process middle, inputs left/top, outputs right/bottom, stores below.", "ar": "<strong>فخ:</strong> في الـ <strong>Context Diagram</strong> ممنوع ترسم Data Stores! وفي الـ <strong>Fragment</strong> بتتجاهل خطوات الـ Use Case وتأخد الاسم والـ ID والمدخلات/المخرجات بس.", "slide": "Lec6 p.19,21,25", "svg": "", "trap": true, "extra": ""}, {"id": 101, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "قواعد Layout الـ Level 0 + Rule of Thumb للتفكيك", "en": "• <strong>Level 0 Layout:</strong> chronologically first process upper-left, work top-to-bottom / left-to-right, minimize crossed lines; <strong>iteration is cornerstone</strong>.<br>• <strong>Rules of Thumb:</strong> <strong>3 to 7–9 processes</strong> per DFD <em>(Checklist slide 5-34 says 3–7; slide 5-29 says 3 to 7–9)</em>.<br>• Decompose until process description fits in <strong>≤ 1 page</strong>.", "ar": "قاعدة ذهبية للامتحان: عدد العمليات في كل DFD يكون من <strong>3 لـ 7 (أو 9)</strong>، ونوقف التفكيك لما وصف العملية يكفي في <strong>صفحة واحدة</strong>!", "slide": "Lec6 p.26,29,34", "svg": "", "trap": false, "extra": ""}, {"id": 102, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "مقارنة", "title": "Syntax vs Semantics Errors في الـ DFD", "en": "• <strong>Syntax Errors:</strong> grammatical errors violating DFD rules. <strong>Easier to find/fix</strong> (CASE tools have syntax checkers).<br>• <strong>Semantics Errors:</strong> analyst misunderstandings in collecting, analyzing, reporting info. <strong>Cause the MOST problems</strong> in system development!", "ar": "<strong>Syntax</strong> = أخطاء قواعد الرسم (سهلة وبتكتشفها أدوات CASE). <strong>Semantics</strong> = أخطاء فهم المعنى (<strong>هي أخطر سبب مشاكل</strong>!).", "slide": "Lec6 p.35-36,38", "svg": "", "trap": true, "extra": ""}, {"id": 103, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "رسمة", "title": "الـ 8 أخطاء Syntax الشائعة (Slide 5-37!)", "en": "1 &amp; 8. <strong>No process to move data flow</strong> (Entity↔Entity or Entity↔Store)<br>2. <strong>Output has same name as input</strong><br>3. <strong>Data store has no input</strong><br>4. <strong>Black Hole:</strong> process has <em>no outputs</em><br>5. <strong>Miracle Process:</strong> process has <em>no inputs</em><br>6. <strong>Two-headed arrow</strong> on data flow<br>7. <strong>Data store has no output</strong>", "ar": "<strong>مضمونة في الامتحان (نظري أو رسمة)!</strong> <strong>Black Hole</strong> = بيدخلها ومبيطلعش. <strong>Miracle</strong> = بيطلع منها معجزة ومبيدخلهاش! وممنوع سهم براسين أو ربط كيان بكيان أو مخزن مباشرة!", "slide": "Lec6 p.34,37", "svg": "<svg viewBox=\"0 0 320 120\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <!-- Black hole -->\n  <rect x=\"12\" y=\"12\" width=\"60\" height=\"28\" rx=\"6\" fill=\"#fecdd3\" stroke=\"#be123c\" stroke-width=\"1.5\"/>\n  <text x=\"42\" y=\"29\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\">Black Hole</text>\n  <line x1=\"2\" y1=\"26\" x2=\"11\" y2=\"26\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"42\" y=\"51\" text-anchor=\"middle\" font-size=\"7\" fill=\"#be123c\">In only (no out)</text>\n  <!-- Miracle -->\n  <rect x=\"92\" y=\"12\" width=\"60\" height=\"28\" rx=\"6\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"/>\n  <text x=\"122\" y=\"29\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\">Miracle</text>\n  <line x1=\"152\" y1=\"26\" x2=\"164\" y2=\"26\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"168,26 161,22 161,30\" fill=\"#1e293b\"/>\n  <text x=\"122\" y=\"51\" text-anchor=\"middle\" font-size=\"7\" fill=\"#a16207\">Out only (no in)</text>\n  <!-- Two-headed arrow -->\n  <line x1=\"184\" y1=\"26\" x2=\"244\" y2=\"26\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <polygon points=\"180,26 187,22 187,30\" fill=\"#dc2626\"/>\n  <polygon points=\"248,26 241,22 241,30\" fill=\"#dc2626\"/>\n  <text x=\"214\" y=\"51\" text-anchor=\"middle\" font-size=\"7\" fill=\"#dc2626\">No 2-headed!</text>\n  <!-- Same name -->\n  <rect x=\"260\" y=\"12\" width=\"48\" height=\"28\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <text x=\"284\" y=\"29\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\">Z → P → Z</text>\n  <text x=\"284\" y=\"51\" text-anchor=\"middle\" font-size=\"7\" fill=\"#475569\">Same name!</text>\n  <!-- Direct links -->\n  <rect x=\"10\" y=\"72\" width=\"38\" height=\"20\" fill=\"#fff\" stroke=\"#334155\"/>\n  <text x=\"29\" y=\"85\" text-anchor=\"middle\" font-size=\"7\">E1</text>\n  <line x1=\"48\" y1=\"82\" x2=\"86\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <rect x=\"86\" y=\"72\" width=\"38\" height=\"20\" fill=\"#fff\" stroke=\"#334155\"/>\n  <text x=\"105\" y=\"85\" text-anchor=\"middle\" font-size=\"7\">E2</text>\n  <text x=\"67\" y=\"106\" text-anchor=\"middle\" font-size=\"7\" fill=\"#dc2626\">✖ Entity↔Entity</text>\n\n  <rect x=\"148\" y=\"72\" width=\"38\" height=\"20\" fill=\"#fff\" stroke=\"#334155\"/>\n  <text x=\"167\" y=\"85\" text-anchor=\"middle\" font-size=\"7\">E</text>\n  <line x1=\"186\" y1=\"82\" x2=\"220\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/>\n  <path d=\"M220,72 L262,72 M220,92 L262,92 M220,72 L220,92\" stroke=\"#334155\" fill=\"none\"/>\n  <text x=\"241\" y=\"85\" text-anchor=\"middle\" font-size=\"7\">D1</text>\n  <text x=\"206\" y=\"106\" text-anchor=\"middle\" font-size=\"7\" fill=\"#dc2626\">✖ Entity↔Store</text>\n  <text x=\"292\" y=\"78\" text-anchor=\"middle\" font-size=\"6.8\" fill=\"#be123c\" font-weight=\"700\">D: No in</text>\n  <text x=\"292\" y=\"91\" text-anchor=\"middle\" font-size=\"6.8\" fill=\"#be123c\" font-weight=\"700\">D: No out</text>\n</svg>", "trap": true, "extra": ""}, {"id": 104, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "DFD Validation Checklist (الـ 4 عناصر + عبر المستويات)", "en": "• <strong>Process:</strong> unique verb phrase/# /desc; ≥1 in; ≥1 out; out≠in name; 3–7 per DFD.<br>• <strong>Data Flow:</strong> unique noun/desc; ≥1 process; <strong>one direction only</strong>; min crossings.<br>• <strong>Data Store:</strong> unique noun/desc; ≥1 in &amp; ≥1 out <em>on some page</em>.<br>• <strong>External Entity:</strong> unique noun/desc; ≥1 in or out.<br>• <strong>Across DFDs:</strong> 1 context diagram; consistent viewpoint; complete decomposition; Balance.", "ar": "راجع كل نقطة من الـ Checklist قبل ما تسلم أي رسمة DFD في الامتحان! (لاحظ: الـ Store لازم يكون ليها input و output <em>في صفحة ما من النموذج</em>).", "slide": "Lec6 p.34", "svg": "", "trap": false, "extra": ""}, {"id": 105, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "3 فحوصات لمنع أخطاء الـ Semantics", "en": "1. <strong>Appropriate Representation:</strong> ask users to validate in a <strong>walk-through</strong> (role-play processes, examine lowest-level DFDs).<br>2. <strong>Consistent Decomposition:</strong> balanced consistent breakdown.<br>3. <strong>Consistent Terminology:</strong> examine names carefully across entire model.", "ar": "للتأكد من صحة المعنى (Semantics): <strong>مراجعة مع المستخدم (walk-through) + تفكيك متسق + توحيد المصطلحات</strong>.", "slide": "Lec6 p.34,38", "svg": "", "trap": false, "extra": ""}, {"id": 106, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "مقارنة", "title": "Data Model: Logical vs Physical", "en": "Formal way to represent data used & created by business system.<br>• <strong>Logical Data Model (Analysis — Ch 6):</strong> shows logical organization <strong>without</strong> indicating how stored, created, or manipulated.<br>• <strong>Physical Data Model (Design — Ch 8):</strong> reflects <strong>how</strong> data is physically stored in DBs/files.", "ar": "في شابتر 6 (Analysis) بنرسم <strong>Logical</strong>. في شابتر 8 (Design) بنرسم <strong>Physical</strong>.", "slide": "Lec7 p.2", "svg": "", "trap": false, "extra": ""}, {"id": 107, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعريف", "title": "ERD — Entity Relationship Diagram", "en": "A picture showing information created, stored, and used by a business system:<br>• <strong>Entities:</strong> list similar kinds of info<br>• <strong>Lines:</strong> relationships among data<br>• <strong>Special symbols:</strong> communicate high-level business rules", "ar": "صورة للبيانات وعلاقاتها وقواعد البيزنس عالية المستوى.", "slide": "Lec7 p.4", "svg": "", "trap": false, "extra": ""}, {"id": 108, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "مقارنة", "title": "3 أنظمة لرسم الـ ERD + قواعد العناصر", "en": "Notations: <strong>IDEF1X | Chen | Crow's Foot</strong>.<br>• <strong>ENTITY:</strong> person/place/event/thing; <strong>singular</strong> name in <strong>ALL CAPS</strong>; has identifier; <strong>&gt;1 instance</strong>.<br>• <strong>ATTRIBUTE:</strong> property (noun); used by ≥1 business process; broken to most useful detail.<br>• <strong>RELATIONSHIP:</strong> parent &amp; child; active verb phrase; cardinality, modality, dependent/independent.", "ar": "تسمية الـ Entity لازم تكون <strong>مفرد (singular) وحروف كبيرة (ALL CAPS)</strong> ولازم يكون فيها <strong>أكتر من Instance</strong>.", "slide": "Lec7 p.6-8", "svg": "", "trap": false, "extra": ""}, {"id": 109, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "مقارنة", "title": "أنواع الـ Identifier (3 خيارات)", "en": "Attribute(s) uniquely identifying one instance of an entity:<br>1. <strong>Single Identifier:</strong> one attribute (e.g., <code>*CUS_IDnumber</code>)<br>2. <strong>Concatenated Identifier:</strong> several attributes combined (e.g., <code>*CUS_lastname, *CUS_firstname</code>)<br>3. <strong>Identifier to Be Added Later</strong>", "ar": "المعرف (Identifier) يا إما <strong>مفرد (Single)</strong>، يا إما <strong>مركب (Concatenated)</strong> من أكتر من عمود، يا يتضاف لاحقاً.", "slide": "Lec7 p.9-10", "svg": "", "trap": false, "extra": ""}, {"id": 110, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعريف", "title": "Relationship & Cardinality (3 نسب)", "en": "Relationships: associations between parent &amp; child entity labeled with <strong>active verbs</strong>.<br><strong>Cardinality</strong> = ratio of parent instances to child instances:<br>• <strong>1:1</strong> | <strong>1:N</strong> | <strong>M:N</strong>", "ar": "الـ Cardinality هي نسبة أعداد السجلات (واحد لواحد، واحد لمتعدد، متعدد لمتعدد).", "slide": "Lec7 p.11-12", "svg": "", "trap": false, "extra": ""}, {"id": 111, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "رسمة", "title": "Modality (Null vs Not Null) ورموز Crow's Foot", "en": "<strong>Modality:</strong> whether a child instance can exist <em>without</em> a related parent instance:<br>• <strong>Null (o):</strong> child <strong>CAN</strong> exist without parent (optional).<br>• <strong>Not Null (|):</strong> child <strong>CAN'T</strong> exist without parent (mandatory).", "ar": "احفظ الرموز دي عشان تقرأ أي رسمة ERD صح! الدايرة (<code>o</code>) = <strong>Null / اختياري</strong>، الشرطة (<code>|</code>) = <strong>Not Null / إجباري</strong>.", "slide": "Lec7 p.14", "svg": "<svg viewBox=\"0 0 300 92\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <g stroke=\"#0f766e\" stroke-width=\"2\" fill=\"none\">\n    <!-- 1 and only 1 -->\n    <line x1=\"20\" y1=\"20\" x2=\"105\" y2=\"20\"/>\n    <line x1=\"90\" y1=\"12\" x2=\"90\" y2=\"28\"/>\n    <line x1=\"97\" y1=\"12\" x2=\"97\" y2=\"28\"/>\n    <!-- 0 or 1 -->\n    <line x1=\"20\" y1=\"42\" x2=\"105\" y2=\"42\"/>\n    <circle cx=\"88\" cy=\"42\" r=\"5\" fill=\"#fff\"/>\n    <line x1=\"98\" y1=\"34\" x2=\"98\" y2=\"50\"/>\n    <!-- 1 or many -->\n    <line x1=\"20\" y1=\"64\" x2=\"105\" y2=\"64\"/>\n    <line x1=\"88\" y1=\"56\" x2=\"88\" y2=\"72\"/>\n    <path d=\"M92,64 L105,56 M92,64 L105,72\"/>\n    <!-- 0 or many -->\n    <line x1=\"20\" y1=\"82\" x2=\"105\" y2=\"82\"/>\n    <circle cx=\"87\" cy=\"82\" r=\"5\" fill=\"#fff\"/>\n    <path d=\"M93,82 L105,75 M93,82 L105,89\"/>\n  </g>\n  <text x=\"120\" y=\"23\" font-size=\"8.5\" font-weight=\"700\" fill=\"#134e4a\">Exactly ONE (Not Null | 1)</text>\n  <text x=\"120\" y=\"45\" font-size=\"8.5\" font-weight=\"700\" fill=\"#134e4a\">ZERO or ONE (Null | 1)</text>\n  <text x=\"120\" y=\"67\" font-size=\"8.5\" font-weight=\"700\" fill=\"#134e4a\">ONE or MANY (Not Null | N)</text>\n  <text x=\"120\" y=\"85\" font-size=\"8.5\" font-weight=\"700\" fill=\"#134e4a\">ZERO or MANY (Null | N)</text>\n</svg>", "trap": true, "extra": ""}, {"id": 112, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعريف", "title": "Data Dictionary & Metadata", "en": "• <strong>Data Dictionary:</strong> contains info about entities, attributes &amp; relationships on the ERD, shared by developers &amp; users throughout SDLC.<br>• <strong>Metadata:</strong> <strong>\"data about data\"</strong>.", "ar": "<strong>Metadata = بيانات عن البيانات</strong>. وبتتخزن في قاموس البيانات (<strong>Data Dictionary</strong>) طول فترة الـ SDLC.", "slide": "Lec7 p.15", "svg": "", "trap": false, "extra": ""}, {"id": 113, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "أنواع الـ Metadata في قاموس البيانات (جدول 6-19)", "en": "• <strong>Entity:</strong> Name, Definition, Special notes, User contact, Analyst contact.<br>• <strong>Attribute:</strong> Name, Definition, Alias, Sample values, Acceptable values, Format, Type, Special notes.<br>• <strong>Relationship:</strong> Verb phrase, Parent, Child, Definition, Cardinality, Modality, Special notes.", "ar": "بص على العناصر دي بسرعة: الـ Entity فيها contacts، الـ Attribute فيها Alias وFormat وSample/Acceptable values، والـ Relationship فيها Cardinality وModality وVerb phrase.", "slide": "Lec7 p.19", "svg": "", "trap": false, "extra": ""}, {"id": 114, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "3 خطوات لبناء الـ ERD", "en": "Iterative process of trial and revision:<br>1. <strong>Identify Entities</strong> (from UC I/O or DFD data stores/entities/flows)<br>2. <strong>Add Attributes &amp; Assign Identifiers</strong> (from CASE repo, reqs definition, elicitation)<br>3. <strong>Identify Relationships</strong> (lines, labels, cardinality, modality)", "ar": "الخطوات بالترتيب: <strong>الكيانات ← الصفات والمعرفات ← العلاقات والـ Cardinality/Modality</strong>.", "slide": "Lec7 p.20-23", "svg": "", "trap": false, "extra": ""}, {"id": 115, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "مقارنة", "title": "3 أنواع خاصة للـ Entities (Advanced Syntax)", "en": "1. <strong>Independent Entity:</strong> exists without another entity; identifier from its <em>own attributes only</em>.<br>2. <strong>Dependent Entity:</strong> child requires ≥1 attribute from parent to uniquely identify an instance (e.g., Chemical Request).<br>3. <strong>Intersection Entity:</strong> captures info about a relationship between 2 entities sharing an <strong>M:N</strong> relationship.", "ar": "<strong>المستقل</strong> = مفتاحه من نفسه. <strong>التابع (Dependent)</strong> = مفتاحه فيه عمود من الأب. <strong>التقاطع (Intersection)</strong> = بيتحط في النص لحل علاقة <strong>M:N</strong>!", "slide": "Lec7 p.24-26", "svg": "", "trap": false, "extra": ""}, {"id": 116, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "رسمة", "title": "3 خطوات لحل علاقة M:N (Intersection Entity)", "en": "1. <strong>Remove</strong> the M:N line and insert a new Intersection Entity in between.<br>2. <strong>Add two 1:N</strong> relationships to the model (crow's foot facing the intersection entity).<br>3. <strong>Name</strong> the intersection entity (e.g., CHEMICAL REQUEST).", "ar": "لما تلاقي M:N في الامتحان، اكسرها بجدول تقاطع في النص وعلاقتين <strong>1:N</strong>! ده لازم تتمرن عليه بإيدك.", "slide": "Lec7 p.27-28", "svg": "<svg viewBox=\"0 0 320 96\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <!-- Before -->\n  <text x=\"16\" y=\"21\" font-size=\"7.5\" font-weight=\"800\" fill=\"#b91c1c\">Before:</text>\n  <rect x=\"64\" y=\"8\" width=\"54\" height=\"22\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.3\"/>\n  <text x=\"91\" y=\"22\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\">LCA</text>\n  <line x1=\"118\" y1=\"19\" x2=\"202\" y2=\"19\" stroke=\"#b91c1c\" stroke-width=\"1.6\"/>\n  <text x=\"160\" y=\"15\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\" fill=\"#b91c1c\">M : N</text>\n  <rect x=\"202\" y=\"8\" width=\"66\" height=\"22\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.3\"/>\n  <text x=\"235\" y=\"22\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\">CHEMICAL</text>\n  <!-- Arrow down -->\n  <text x=\"160\" y=\"45\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#0f766e\">↓ Resolve ↓</text>\n  <!-- After -->\n  <text x=\"16\" y=\"71\" font-size=\"7.5\" font-weight=\"800\" fill=\"#15803d\">After:</text>\n  <rect x=\"52\" y=\"55\" width=\"46\" height=\"28\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.3\"/>\n  <text x=\"75\" y=\"72\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\">LCA</text>\n  <line x1=\"98\" y1=\"69\" x2=\"124\" y2=\"69\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <path d=\"M116,69 L124,63 M116,69 L124,75\" stroke=\"#0f766e\" stroke-width=\"1.4\"/>\n  <line x1=\"103\" y1=\"63\" x2=\"103\" y2=\"75\" stroke=\"#0f766e\" stroke-width=\"1.4\"/>\n  <text x=\"111\" y=\"58\" text-anchor=\"middle\" font-size=\"6.8\" font-weight=\"700\">1:N</text>\n  <rect x=\"124\" y=\"52\" width=\"76\" height=\"34\" rx=\"3\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/>\n  <rect x=\"127\" y=\"55\" width=\"70\" height=\"28\" rx=\"2\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1\"/>\n  <text x=\"162\" y=\"67\" text-anchor=\"middle\" font-size=\"6.5\" font-weight=\"800\">CHEMICAL</text>\n  <text x=\"162\" y=\"77\" text-anchor=\"middle\" font-size=\"6.5\" font-weight=\"800\">REQUEST</text>\n  <line x1=\"200\" y1=\"69\" x2=\"226\" y2=\"69\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <path d=\"M208,69 L200,63 M208,69 L200,75\" stroke=\"#0f766e\" stroke-width=\"1.4\"/>\n  <line x1=\"221\" y1=\"63\" x2=\"221\" y2=\"75\" stroke=\"#0f766e\" stroke-width=\"1.4\"/>\n  <text x=\"213\" y=\"58\" text-anchor=\"middle\" font-size=\"6.8\" font-weight=\"700\">N:1</text>\n  <rect x=\"226\" y=\"55\" width=\"66\" height=\"28\" rx=\"3\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.3\"/>\n  <text x=\"259\" y=\"72\" text-anchor=\"middle\" font-size=\"7.5\" font-weight=\"700\">CHEMICAL</text>\n</svg>", "trap": true, "extra": ""}, {"id": 117, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "6 إرشادات للتحقق من تصميم ERD (Slide 6-30)", "en": "Validating ERD = 1) Design guidelines, 2) Normalization, 3) Balance w/ DFD.<br><strong>Design Guidelines:</strong><br>• Drop <strong>single-instance</strong> entity (e.g., COUNTRY = Mexico)<br>• Keep names <strong>consistent</strong> (teacher vs professor)<br>• Drop <strong>unneeded attributes</strong> (founder/first president?)<br>• <strong>Prefix &amp; clear names</strong> (<code>SUB_</code>; department vs 'area')<br>• Split composite name (<code>first</code>/<code>last</code> to sort)<br>• Document <strong>business rule assumptions</strong>", "ar": "الأخطاء الشائعة في رسم ERD اللي بتيجي في أسئلة \"اكتشف الغلطة\"!", "slide": "Lec7 p.29-30", "svg": "", "trap": false, "extra": ""}, {"id": 118, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "Normalization — التعريف و5 فوائد", "en": "Process applying rules to a logical data model to determine how well-formed it is &amp; <strong>remove redundancy</strong>.<br><strong>Need For (5):</strong><br>1. Eliminates redundant data<br>2. Reduces data error<br>3. Takes less disk space<br>4. Increases performance<br>5. Improves data integrity &amp; consistency", "ar": "الـ Normalization بتنضف الداتابيز من التكرار وتضمن سلامة وتناسق البيانات وتقلل المساحة والأخطاء.", "slide": "Lec7 p.31(a-b)", "svg": "", "trap": false, "extra": ""}, {"id": 119, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "فخ", "title": "5 مشاكل تمنعها الـ Normalization (تنبيه خطأ السلايد!)", "en": "1. Duplication of Data<br>2. <strong>Insert Anomaly:</strong> cannot insert data without another.<br>3. <strong>Delete Anomaly</strong> <em>(slide text!):</em> \"data inconsistency caused by data redundancy &amp; data update.\"<br>4. <strong>Update Anomaly</strong> <em>(slide text!):</em> \"occurs when some attributes are lost due to deletion of other attributes.\"<br>5. Frequent Null Values", "ar": "<strong>⚠️ فخ امتحان خطير جداً!</strong> الدكتور في سلايد 6-31 <strong>عكس نص تعريف Delete مع Update!</strong> علمياً الـ <em>Delete</em> = فقدان بيانات بسبب الحذف، والـ <em>Update</em> = تضارب بسبب تكرار البيانات. احفظ النصين عشان تعرف تتصرف لو جت MCQ!", "slide": "Lec7 p.31(c)", "svg": "", "trap": true, "extra": ""}, {"id": 120, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "أنواع الـ Normal Forms الـ 7", "en": "1. First (<strong>1NF</strong>) | 2. Second (<strong>2NF</strong>) | 3. Third (<strong>3NF</strong>)<br>4. Fourth (4NF) | 5. Boyce-Codd (BCNF) | 6. Fifth (5NF) | 7. Domain-Key (DK/NF)<br><em>Course goal:</em> move relations from <strong>1NF towards 3NF</strong>.", "ar": "اعرف أسماء الـ 7 كلهم للاختيارات، والشغل العملي لحد <strong>3NF</strong> بس!", "slide": "Lec7 p.31(d)", "svg": "", "trap": false, "extra": ""}, {"id": 121, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعريف", "title": "1NF — First Normal Form", "en": "No <strong>multivalued</strong> attributes, no <strong>composite</strong> attributes, no <strong>repeating groups</strong>. All columns must be <strong>ATOMIC</strong>!<br><strong>Steps:</strong> eliminate repeating groups, create separate table for each set of related data, remove multivalued attributes.<br><em>Examples:</em> <code>Tel</code> (2 phones → <code>Emp_Tel</code> table), <code>187 lb</code> → <code>Weight</code> + <code>Unit</code>, <code>P1,P3,P4</code> → rows.", "ar": "الشرط الأول: كل خانة فيها <strong>قيمة واحدة ذرية (Atomic)</strong> — مفيش قايمة أرقام أو عمود مدمج!", "slide": "Lec7 p.31(e-h)", "svg": "", "trap": false, "extra": ""}, {"id": 122, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "فخ", "title": "2NF — Second Normal Form (+ 3 شروط تلقائية!)", "en": "In <strong>1NF</strong> AND every non-key attribute is <strong>fully functionally dependent</strong> on the <strong>WHOLE PK</strong> (remove <strong>partial dependencies</strong>).<br><strong>AUTO-2NF if in 1NF AND any 1 is true:</strong><br>1. PK has <strong>only 1 attribute</strong><br>2. <strong>All attributes</strong> are part of PK (no non-key)<br>3. Every non-key depends on whole PK", "ar": "<strong>حفظ صم للـ MCQ!</strong> لو الجدول في 1NF والـ PK عمود واحد بس ← يبقى <strong>تلقائياً في 2NF</strong>! (المشكلة بتظهر بس لو الـ PK مركب من عمودين أو أكتر وفي صفة معتمدة على حتة منه).", "slide": "Lec7 p.31(i-m)", "svg": "", "trap": true, "extra": ""}, {"id": 123, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "رسمة", "title": "3NF — Third Normal Form (+ شرط تلقائي!)", "en": "In <strong>2NF</strong> AND <strong>NO transitive dependencies</strong> (a non-key attribute depending on another non-key attribute, e.g. <code>Cust_ID → City → Region</code>). Also remove <strong>derived attributes</strong> (slide 6-32).<br><strong>AUTO-3NF if in 2NF AND:</strong> has <strong>0 or 1 non-key attribute</strong>!", "ar": "الـ 3NF: مفيش عمود عادي يعتمد على عمود عادي تاني! ولو في 2NF وفيه عمود واحد بس مش مفتاح (أو صفر) ← <strong>تلقائياً في 3NF</strong>!", "slide": "Lec7 p.31(n-q),32", "svg": "<svg viewBox=\"0 0 300 84\" xmlns=\"http://www.w3.org/2000/svg\" class=\"note-svg\">\n  <rect x=\"8\" y=\"8\" width=\"284\" height=\"22\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.3\"/>\n  <text x=\"150\" y=\"22\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#991b1b\">✖ NOT 3NF: Cust_ID → City → Region</text>\n  <text x=\"150\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#0f766e\">↓ Split Transitive Dependency ↓</text>\n  <rect x=\"12\" y=\"52\" width=\"150\" height=\"24\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <text x=\"87\" y=\"67\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#14532d\">CUSTOMER (Cust_ID*, Name, City)</text>\n  <rect x=\"180\" y=\"52\" width=\"108\" height=\"24\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.3\"/>\n  <text x=\"234\" y=\"67\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"700\" fill=\"#14532d\">CITY (City*, Region)</text>\n</svg>", "trap": true, "extra": ""}, {"id": 124, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "مخطط خطوات الـ Normalization (0NF → 3NF)", "en": "• <strong>0NF→1NF:</strong> Any attribute with multiple values for 1 instance? <em>Yes</em> → remove repeating groups into new entity + rel.<br>• <strong>1NF→2NF:</strong> Composite ID &amp; attribute depends on <em>part</em> of ID? <em>Yes</em> → move to entity where it depends on full ID.<br>• <strong>2NF→3NF:</strong> Any attribute depends on a <em>non-identifier</em>? <em>Yes</em> → remove transitive/derived attribute into new entity.", "ar": "الأسئلة التلاتة اللي تحل بيهم أي مسألة Normalization في الامتحان من غير ما تغلط!", "slide": "Lec7 p.32", "svg": "", "trap": false, "extra": ""}, {"id": 125, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "أهم مثالين محلولين في Lec 7 (Students & CD)", "en": "• <strong>Students Sheet:</strong> 1NF fixes Mona's 2 phone numbers in <code>Telno</code> (separate table); 3NF splits <code>F-code → Faculty, Major</code>.<br>• <strong>CD Purchase ERD:</strong> 1NF extracts <code>PREFERENCE</code> &amp; <code>CD</code> → 2NF adds <code>PREFERRED MUSIC</code> &amp; <code>PURCHASED CD</code>, then extracts <code>CUSTOMER</code> → 3NF extracts <code>PAYMENT</code>.", "ar": "لو راجعت الفكرتين دول مع الشروط فوق تبقى جاهز لأي سؤال تطبيقي سواء جدول أو ERD!", "slide": "Lec7 p.31(r),33-35", "svg": "", "trap": false, "extra": ""}, {"id": 126, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعريف", "title": "Balancing ERDs with DFDs & CRUD Matrix", "en": "• DFD <strong>Data Stores</strong> ↔ ERD <strong>Entities</strong><br>• DFD <strong>Data Flows</strong> (elements) ↔ ERD <strong>Attributes</strong><br>• Tool: <strong>CRUD Matrix</strong> (<strong>C</strong>reate, <strong>R</strong>ead, <strong>U</strong>pdate, <strong>D</strong>elete) — maps processes (columns) vs entities/attributes (rows).<br><em>Slide 6-38:</em> Entity M: C=CRUD, D=R, E=R | Entity P: D=C, E=R.", "ar": "عشان تضمن إن الـ DFD والـ ERD متوازنين: كل <strong>Data Store</strong> = <strong>Entity</strong>، وكل بيانات جوه <strong>Data Flow</strong> = <strong>Attributes</strong>. والأداة اللي بتتحقق بيها هي مصفوفة <strong>CRUD</strong>!", "slide": "Lec7 p.36-38", "svg": "", "trap": false, "extra": ""}, {"id": 127, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "رسمة", "title": "مثال جدول CRUD Matrix (Slide 6-38)", "en": "<table class=\"mini-tbl\"><thead><tr><th>Entity / Attr</th><th>Proc C</th><th>Proc D</th><th>Proc E</th></tr></thead><tbody>\n    <tr><td><b>M-1</b></td><td>CRUD</td><td>R</td><td>R</td></tr>\n    <tr><td><b>M-2</b></td><td>CRUD</td><td>—</td><td>R</td></tr>\n    <tr><td><b>M-3</b></td><td>CRUD</td><td>R</td><td>—</td></tr>\n    <tr><td><b>M-4</b></td><td>CRUD</td><td>—</td><td>R</td></tr>\n    <tr><td><b>P-1</b></td><td>—</td><td>C</td><td>R</td></tr>\n    <tr><td><b>P-2</b></td><td>—</td><td>C</td><td>—</td></tr>\n    <tr><td><b>P-3</b></td><td>—</td><td>C</td><td>R</td></tr></tbody></table>", "ar": "شكل مصفوفة <strong>CRUD</strong> من السلايد: الصفوف = الكيانات والـ Attributes، الأعمدة = العمليات (Processes). <strong>C</strong>=Create, <strong>R</strong>=Read, <strong>U</strong>=Update, <strong>D</strong>=Delete.", "slide": "Lec7 p.38", "svg": "", "trap": false, "extra": ""}, {"id": 128, "lec": "Lec6", "ch": "Ch 5 — Process Modeling (DFD)", "cat": "تعداد", "title": "مثال Level 0 → Level 1 → Level 2 (Decomposition)", "en": "Slide 5-8 Example:<br>• Diagram 0: Information System<br>• Level 0: Process 1, Process 2, Process 3<br>• Level 1 (for P2): <strong>2.1, 2.2, 2.3</strong><br>• Level 2 (for P2.2): <strong>2.2.1, 2.2.2, 2.2.3</strong>", "ar": "نظام الترقيم في التفكيك: العملية <strong>2</strong> تتفكك لـ <strong>2.1, 2.2, 2.3</strong>، والعملية <strong>2.2</strong> تتفكك لـ <strong>2.2.1, 2.2.2, 2.2.3</strong> — عشان الأب والعيال يفضلوا مترابطين!", "slide": "Lec6 p.8,12-13", "svg": "", "trap": false, "extra": ""}, {"id": 129, "lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعداد", "title": "Staffing Overhead & Functional/Technical Lead", "en": "• Adding staff may add <strong>more overhead than additional labor</strong>.<br>• <strong>Functional Lead:</strong> manages a group of <strong>analysts</strong>.<br>• <strong>Technical Lead:</strong> oversees progress of <strong>programmers &amp; technical staff</strong>.", "ar": "زيادة العدد ساعات بتعطّل الشغل (<strong>overhead</strong>)! وتقسيم القيادة تحت مدير المشروع: <strong>Functional Lead</strong> للمحللين، <strong>Technical Lead</strong> للمبرمجين.", "slide": "Lec3 p.34-36", "svg": "", "trap": false, "extra": ""}, {"lec": "Lec3", "ch": "Ch 2 — Project Management", "cat": "تعريف", "title": "عامل النجاح الأساسي لإدارة المشروع (Critical Success Factor)", "en": "<em>\"A critical success factor for project management is to start with a <strong>realistic assessment of the work</strong> and then <strong>manage the project according to the plan</strong>.\"</em><br>• Also note: if several high-payoff projects share the same risk, maybe <strong>only one</strong> is selected (limited funds).", "ar": "النجاح في إدارة المشاريع بيبدأ بـ <strong>تقييم واقعي للشغل</strong> ثم الالتزام بالخطة!", "slide": "Lec3 p.4,6", "svg": "", "trap": false, "extra": "", "id": 130}, {"id": 131, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "أرقام", "title": "أرقام جدول Simple Cash Flow (Slide 33)", "en": "<table class=\"mini-tbl\"><thead><tr><th>Item</th><th>Y0</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Total</th></tr></thead><tbody>\n    <tr><td><b>Benefits</b></td><td>—</td><td>45k</td><td>50k</td><td>57k</td><td><b>152k</b></td></tr>\n    <tr><td><b>Costs</b></td><td>100k</td><td>10k</td><td>12k</td><td>16k</td><td><b>138k</b></td></tr>\n    <tr><td><b>Net</b></td><td>(100k)</td><td>35k</td><td>38k</td><td>41k</td><td><b>14k</b></td></tr>\n    <tr><td><b>Cumul.</b></td><td>(100k)</td><td>(65k)</td><td>(27k)</td><td><b>+14k</b></td><td>—</td></tr></tbody></table>", "ar": "جدول التدفق النقدي البسيط من المحاضرة (بالأرقام لو جاب زيه في مسألة). لاحظ <strong>Cumulative</strong> اتحول لموجب في السنة التالتة!", "slide": "Lec2 p.33", "svg": "", "trap": false, "extra": ""}, {"id": 132, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعداد", "title": "خطوات Interview 3 و 5 + سؤال Facts vs Opinions", "en": "• <strong>Step 3 (Preparing):</strong> confirm areas of knowledge, set priorities (time shortage); notify interviewee of schedule, reason &amp; discussion areas.<br>• <strong>Step 5 (Follow-up):</strong> write interview report w/ notes → send to interviewee for updates.", "ar": "التحضير (<strong>Step 3</strong>): خطة + أولويات + إبلاغ الموظف بالسبب والمعاد. المتابعة (<strong>Step 5</strong>): تقرير المقابلة يتبعتله يتأكد منه.", "slide": "Lec4 p.21,23", "svg": "", "trap": false, "extra": ""}, {"id": 133, "lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "مقارنة", "title": "الفرق بين رأي (Opinion) وحقيقة (Fact) في المقابلة", "en": "• <strong>Opinion:</strong> <em>\"We process too many credit card requests.\"</em><br>• <strong>Follow-up Probing Q:</strong> <em>\"Oh, how many do you process in a day?\"</em> → extracts a <strong>FACT</strong>!", "ar": "مثال السلايد نفسه: <em>\"إحنا بنعمل طلبات كتير أوي\"</em> = رأي (<strong>Opinion</strong>)! لازم تسأل <em>\"كام طلب في اليوم؟\"</em> عشان تجيب حقيقة (<strong>Fact</strong>).", "slide": "Lec4 p.22", "svg": "", "trap": false, "extra": ""}, {"lec": "Lec4", "ch": "Ch 3 — Requirements", "cat": "تعريف", "title": "شكل مستند Requirements Definition Statement", "en": "• <strong>Functional Requirements:</strong> numbered by subsystem (e.g., 1. New Vehicle Mgmt, 2. Vehicle Sales Mgmt, 3. Used Vehicle Mgmt).<br>• <strong>Nonfunctional Requirements:</strong> numbered under <strong>4 categories</strong>: 1. Operational, 2. Performance, 3. Security, 4. Cultural &amp; Political.", "ar": "لما تكتب الـ Requirements Definition Statement بترقم الوظيفية حسب أجزاء النظام، وغير الوظيفية تحت الـ 4 أقسام الثابتين!", "slide": "Lec4 p.10", "svg": "", "trap": false, "extra": "", "id": 134}, {"id": 135, "lec": "Lec1", "ch": "Ch 1 (Part 1) — Analyst & SDLC", "cat": "فخ", "title": "سؤال التحقق: Design vs Analysis vs Planning vs Implementation", "en": "• <strong>Planning:</strong> WHY &amp; HOW to build the project (plan).<br>• <strong>Analysis:</strong> WHO, WHAT, WHERE, WHEN (requirements).<br>• <strong>Design:</strong> HOW the system will <strong>operate</strong> (HW/SW/DB/UI).<br>• <strong>Implementation:</strong> BUILD, test, install, support (longest &amp; most expensive).", "ar": "ورقة الجوكر السريعة لأسئلة الـ MCQ في شابتر 1: اربط كل مرحلة بكلمة السؤال بتاعتها!", "slide": "Lec1 p.27-41", "svg": "", "trap": true, "extra": ""}, {"id": 136, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "2NF Example — مثال Employee & Student (Slide 6-31)", "en": "• <strong>EMPLOYEE</strong>(<u>Emp_ID, Course_Title</u>, Name, Address, Salary, Date_Completed)<br>  → Split: <code>EMPLOYEE</code>(<u>Emp_ID</u>, Name, Address, Salary) + <code>EMP_COURSE</code>(<u>Emp_ID, Course_Title</u>, Date_Completed)<br>• <strong>Student</strong>(<u>Student, Course_ID</u>, Grade, Address) → Split <code>(Student, Address)</code> &amp; <code>(Student, Course_ID, Grade)</code>", "ar": "القاعدة العملية: أي صفة تعتمد على <strong>جزء واحد</strong> بس من المفتاح المركب، اسحبها في جدول جديد مع الجزء ده!", "slide": "Lec7 p.31(k-m)", "svg": "", "trap": false, "extra": ""}, {"id": 137, "lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "3NF Example — مثال Student Grade Value (Slide 6-31)", "en": "• <strong>Not 3NF:</strong> (<u>Student, Course_ID</u>, Grade, Grade_value)<br>  <em>Why?</em> <code>Grade → Grade_value</code> (non-key → non-key!)<br>• <strong>3NF:</strong><br>  1) (<u>Student, Course_ID</u>, Grade)<br>  2) (<u>Grade</u>, Grade_value) — e.g., A=4.00, B=3.00, C=2.00", "ar": "مثال تاني من السلايد للـ Transitive Dependency: الـ Grade مش مفتاح وبيحدد الـ Grade_value → افصلهم في جدول لوحدهم!", "slide": "Lec7 p.31(q)", "svg": "", "trap": false, "extra": ""}, {"lec": "Lec7", "ch": "Ch 6 — Data Modeling (ERD)", "cat": "تعداد", "title": "خصائص الـ Data Dictionary (مثال Visio 2010)", "en": "• <strong>Entity entry:</strong> Definition, Columns, Primary ID, Indexes, Triggers, Check, Extended, Notes.<br>• <strong>Attribute columns:</strong> Physical Name, Data Type (<em>Portable vs Physical</em>), Req'd, PK, Notes.<br>• <strong>Relationship entry:</strong> Verb phrase, <strong>Inverse phrase</strong>, Physical name, Notes.", "ar": "دي الحقول الفعلية اللي بتتسجل في قاموس البيانات (مثل Visio): لاحظ في الـ Relationship وجود العبارة والعبارة العكسية (<strong>Inverse phrase</strong>) زي <em>Includes / Included in</em>!", "slide": "Lec7 p.16-18", "svg": "", "trap": false, "extra": "", "id": 138}, {"id": 139, "lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "أرقام", "title": "مثال Tune Source في الـ System Request (مرجع سريع)", "en": "• Individual downloads: <strong>$757,500</strong><br>• Subscriptions: <strong>$950,000</strong><br>• In-store/Web CD cross-selling: <strong>$205,000</strong><br>• Gift cards: <strong>$153,000</strong><br>• Sponsor: Carly Edwards (AVP Marketing)", "ar": "دي أرقام مثال الـ System Request في المحاضرة (كلها أمثلة على <strong>Tangible Value</strong>). للمعرفة السريعة لو جاب سؤال على المثال.", "slide": "Lec2 p.20", "svg": "", "trap": false, "extra": ""}, {"lec": "Lec2", "ch": "Ch 1 (Part 2) — BPM & Feasibility", "cat": "تعداد", "title": "مخرجات Planning Phase (Initiation vs PM)", "en": "• <strong>Project Initiation</strong> → Feasibility Analysis → Deliverable: <strong>Feasibility Study</strong> (submitted to Approval Committee).<br>• Once approved → <strong>Project Management</strong> → Deliverable: <strong>Project Plan</strong>.<br>• <em>Diagram synonym:</em> <strong>Operational feasibility</strong> ≈ Organizational feasibility; includes <em>Identify Risk</em> step.", "ar": "المستند اللي بيطلع من الـ Initiation هو <strong>Feasibility Study</strong>، وبعد الموافقة بيطلع من الـ Project Management مستند <strong>Project Plan</strong>!", "slide": "Lec2 p.9-10,25", "svg": "", "trap": false, "extra": "", "id": 140}];
+
+const LECS = [
+  { id: "ALL", label: "الكل", color: "#64748b" },
+  { id: "Lec1", label: "Lec 1 · Ch1(1) Analyst & SDLC", color: "#d97706" },
+  { id: "Lec2", label: "Lec 2 · Ch1(2) BPM & Feasibility", color: "#ea580c" },
+  { id: "Lec3", label: "Lec 3 · Ch2 Project Mgmt", color: "#16a34a" },
+  { id: "Lec4", label: "Lec 4 · Ch3 Requirements", color: "#2563eb" },
+  { id: "Lec5", label: "Lec 5 · Ch4 Use Cases", color: "#7c3aed" },
+  { id: "Lec6", label: "Lec 6 · Ch5 DFD", color: "#e11d48" },
+  { id: "Lec7", label: "Lec 7 · Ch6 ERD & Norm", color: "#0d9488" },
+];
+
+const CATS = [
+  { id: "ALL", label: "كل الأنواع" },
+  { id: "TRAP_ONLY", label: "⚠️ فخاخ امتحان فقط" },
+  { id: "UNLEARNED", label: "⏳ لسه محفظتهاش" },
+  { id: "STARRED", label: "⭐ المميزة" },
+  { id: "LEARNED", label: "✓ حفظتها" },
+  { id: "تعريف", label: "تعريف" },
+  { id: "تعداد", label: "تعداد / خطوات" },
+  { id: "مقارنة", label: "مقارنة" },
+  { id: "قانون", label: "قانون" },
+  { id: "أرقام", label: "أرقام / جداول" },
+  { id: "رسمة", label: "رسمة / رموز" },
+  { id: "فخ", label: "فخ" },
+];
+
+const STORAGE_KEY = "dai311_sticky_state_v1";
+let state = {
+  done: {},
+  starred: {},
+  dark: false,
+  fontIdx: 1, // 0=12.5, 1=14, 2=16
+  quiz: false,
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved) state = { ...state, ...saved };
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let currentLec = "ALL";
+let currentCat = "ALL";
+let searchQuery = "";
+let orderedIds = NOTES.map(n => n.id);
+let filteredNotes = [];
+let modalIdx = 0;
+
+const FONT_SIZES = ["12.5px", "14px", "16px"];
+
+function applyThemeAndFont() {
+  document.body.classList.toggle("dark", !!state.dark);
+  document.getElementById("darkBtn").classList.toggle("active", !!state.dark);
+  document.getElementById("darkBtn").textContent = state.dark ? "☀️ نهاري" : "🌙 ليلي";
+  document.getElementById("quizBtn").classList.toggle("active", !!state.quiz);
+  document.getElementById("quizBtn").textContent = state.quiz ? "👁 إظهار العربي" : "🙈 اختبر نفسك";
+  document.documentElement.style.setProperty("--card-fs", FONT_SIZES[state.fontIdx] || "14px");
+}
+
+function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+function highlightText(htmlStr, q) {
+  if (!q) return htmlStr;
+  const rx = new RegExp(`(${escapeRegex(q)})(?![^<]*>)`, "gi");
+  return htmlStr.replace(rx, "<mark>$1</mark>");
+}
+
+function renderFilters() {
+  const lecWrap = document.getElementById("lecFilters");
+  lecWrap.innerHTML = "";
+  LECS.forEach(l => {
+    const cnt = l.id === "ALL" ? NOTES.length : NOTES.filter(n => n.lec === l.id).length;
+    const b = document.createElement("button");
+    b.className = "pill" + (currentLec === l.id ? " active" : "");
+    b.innerHTML = (l.id !== "ALL" ? `<span class="pill-dot" style="background:${l.color}"></span>` : "") + `${l.label} (${cnt})`;
+    b.onclick = () => { currentLec = l.id; renderFilters(); renderBoard(); };
+    lecWrap.appendChild(b);
+  });
+
+  const catWrap = document.getElementById("catFilters");
+  catWrap.innerHTML = "";
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "pill" + (currentCat === c.id ? " active" : "");
+    b.textContent = c.label;
+    b.onclick = () => { currentCat = c.id; renderFilters(); renderBoard(); };
+    catWrap.appendChild(b);
+  });
+}
+
+function getFiltered() {
+  const byId = Object.fromEntries(NOTES.map(n => [n.id, n]));
+  const q = searchQuery.trim().toLowerCase();
+  return orderedIds.map(id => byId[id]).filter(n => {
+    if (currentLec !== "ALL" && n.lec !== currentLec) return false;
+    if (currentCat === "TRAP_ONLY" && !n.trap) return false;
+    if (currentCat === "UNLEARNED" && state.done[n.id]) return false;
+    if (currentCat === "LEARNED" && !state.done[n.id]) return false;
+    if (currentCat === "STARRED" && !state.starred[n.id]) return false;
+    if (!["ALL","TRAP_ONLY","UNLEARNED","LEARNED","STARRED"].includes(currentCat) && n.cat !== currentCat) return false;
+    if (q) {
+      const blob = (n.title + " " + n.en + " " + n.ar + " " + n.lec + " " + n.cat + " " + n.slide).toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function createNoteEl(n, inModal=false) {
+  const isDone = !!state.done[n.id];
+  const isStar = !!state.starred[n.id];
+  const el = document.createElement("article");
+  el.className = "note"
+    + (isDone && !inModal ? " done" : "")
+    + (n.trap ? " trap-card" : "")
+    + (state.quiz ? " blur-ar" : "");
+  el.dataset.lec = n.lec;
+  el.dataset.id = n.id;
+
+  const q = searchQuery.trim();
+  const titleHtml = highlightText(n.title, q);
+  const enHtml = highlightText(n.en, q);
+  const arHtml = highlightText(n.ar, q);
+
+  el.innerHTML = `
+    <div class="note-meta">
+      <div class="meta-tags">
+        <span class="tag">${n.lec}</span>
+        <span class="tag">${n.cat}</span>
+        ${n.trap ? `<span class="tag tag-trap">⚠️ فخ امتحان</span>` : ""}
+      </div>
+      <span class="note-num">#${n.id}</span>
+    </div>
+    <div class="note-title">${titleHtml}</div>
+    <div class="note-en">${enHtml}</div>
+    ${n.svg || ""}
+    <div class="note-ar" title="${state.quiz ? "اضغط لإظهار الشرح" : ""}">${arHtml}</div>
+    <div class="note-footer">
+      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        <button class="nbtn done-btn ${isDone ? "checked" : ""}">${isDone ? "✓ حفظتها" : "حفظتها؟"}</button>
+        <button class="nbtn star-btn ${isStar ? "starred" : ""}" title="تمييز كمهمة">${isStar ? "⭐" : "☆"}</button>
+        ${!inModal ? `<button class="nbtn expand-btn" title="تكبير للمراجعة">⤢</button>` : ""}
+      </div>
+      <span class="slide-ref">${n.slide}</span>
+    </div>
+  `;
+
+  el.querySelector(".note-ar").onclick = () => {
+    if (el.classList.contains("blur-ar")) el.classList.toggle("revealed");
+  };
+  el.querySelector(".done-btn").onclick = (e) => {
+    e.stopPropagation();
+    state.done[n.id] = !state.done[n.id];
+    if (!state.done[n.id]) delete state.done[n.id];
+    saveState();
+    updateProgress();
+    if (inModal) renderModalNote();
+    renderBoard();
+  };
+  el.querySelector(".star-btn").onclick = (e) => {
+    e.stopPropagation();
+    state.starred[n.id] = !state.starred[n.id];
+    if (!state.starred[n.id]) delete state.starred[n.id];
+    saveState();
+    if (inModal) renderModalNote();
+    renderBoard();
+  };
+  const exp = el.querySelector(".expand-btn");
+  if (exp) {
+    exp.onclick = () => openModalById(n.id);
+  }
+  return el;
+}
+
+function updateProgress() {
+  const total = NOTES.length;
+  const learned = NOTES.filter(n => state.done[n.id]).length;
+  const pct = total ? Math.round((learned / total) * 100) : 0;
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressText").textContent = `${learned} / ${total} (${pct}%)`;
+}
+
+function renderBoard() {
+  filteredNotes = getFiltered();
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+  document.getElementById("countInfo").textContent = `المعروض الآن: ${filteredNotes.length} من ${NOTES.length} نوت`;
+  if (!filteredNotes.length) {
+    board.innerHTML = `<div class="empty-state">مفيش نوتس مطابقة للبحث أو الفلتر ده — جرب تغير الاختيار.</div>`;
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  filteredNotes.forEach(n => frag.appendChild(createNoteEl(n, false)));
+  board.appendChild(frag);
+}
+
+function openModalById(id) {
+  filteredNotes = getFiltered();
+  const idx = filteredNotes.findIndex(n => n.id === id);
+  modalIdx = idx >= 0 ? idx : 0;
+  if (!filteredNotes.length) return;
+  document.getElementById("modalBackdrop").classList.add("open");
+  renderModalNote();
+}
+
+function renderModalNote() {
+  if (!filteredNotes.length) { closeModal(); return; }
+  if (modalIdx < 0) modalIdx = filteredNotes.length - 1;
+  if (modalIdx >= filteredNotes.length) modalIdx = 0;
+  const n = filteredNotes[modalIdx];
+  const container = document.getElementById("modalNoteContainer");
+  container.innerHTML = "";
+  container.appendChild(createNoteEl(n, true));
+  document.getElementById("modalCounter").textContent = `${modalIdx + 1} / ${filteredNotes.length}`;
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+// Controls
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderBoard();
+});
+document.getElementById("quizBtn").onclick = () => {
+  state.quiz = !state.quiz;
+  saveState(); applyThemeAndFont(); renderBoard();
+  if (document.getElementById("modalBackdrop").classList.contains("open")) renderModalNote();
+};
+document.getElementById("darkBtn").onclick = () => {
+  state.dark = !state.dark;
+  saveState(); applyThemeAndFont();
+};
+document.getElementById("fontBtn").onclick = () => {
+  state.fontIdx = (state.fontIdx + 1) % FONT_SIZES.length;
+  saveState(); applyThemeAndFont();
+};
+document.getElementById("shuffleBtn").onclick = () => {
+  for (let i = orderedIds.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [orderedIds[i], orderedIds[j]] = [orderedIds[j], orderedIds[i]];
+  }
+  renderBoard();
+};
+document.getElementById("focusBtn").onclick = () => {
+  filteredNotes = getFiltered();
+  if (filteredNotes.length) openModalById(filteredNotes[0].id);
+};
+document.getElementById("resetBtn").onclick = () => {
+  if (confirm("متأكد إنك عايز تمسح علامات 'حفظتها' والنجوم؟")) {
+    state.done = {}; state.starred = {};
+    saveState(); updateProgress(); renderBoard();
+  }
+};
+document.getElementById("prevNoteBtn").onclick = () => { modalIdx--; renderModalNote(); };
+document.getElementById("nextNoteBtn").onclick = () => { modalIdx++; renderModalNote(); };
+document.getElementById("closeModalBtn").onclick = closeModal;
+document.getElementById("modalBackdrop").onclick = (e) => {
+  if (e.target.id === "modalBackdrop") closeModal();
+};
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("modalBackdrop").classList.contains("open")) return;
+  const n = filteredNotes[modalIdx];
+  if (e.key === "Escape") closeModal();
+  else if (e.key === "ArrowLeft") { modalIdx++; renderModalNote(); }
+  else if (e.key === "ArrowRight") { modalIdx--; renderModalNote(); }
+  else if (e.key === " ") {
+    e.preventDefault();
+    const card = document.querySelector("#modalNoteContainer .note");
+    if (card) card.classList.toggle("revealed");
+  }
+  else if (e.key.toLowerCase() === "d" && n) {
+    state.done[n.id] = !state.done[n.id];
+    if (!state.done[n.id]) delete state.done[n.id];
+    saveState(); updateProgress(); renderModalNote(); renderBoard();
+  }
+  else if (e.key.toLowerCase() === "s" && n) {
+    state.starred[n.id] = !state.starred[n.id];
+    if (!state.starred[n.id]) delete state.starred[n.id];
+    saveState(); renderModalNote(); renderBoard();
+  }
+});
+
+applyThemeAndFont();
+renderFilters();
+updateProgress();
+renderBoard();
+</script>
+</body>
+</html>
